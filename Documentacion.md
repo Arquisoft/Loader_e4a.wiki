@@ -2,8 +2,6 @@
 
 ## Índice
 
-> Mejorar índice añadiendo enlaces
-
 1.  [Introducción y Objetivos](#IntroduccionObjetivos)
 2.  [Requisitos](#Requisitos)
     1.  [Loader](#Loader)
