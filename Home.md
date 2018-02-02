@@ -1,5 +1,9 @@
 # **Wiki GestUsers**
 
+[![Build Status](https://travis-ci.org/Arquisoft/Loader_e4a.svg?branch=master)](https://travis-ci.org/Arquisoft/Loader_e4a)
+[![Codacy Badge](https://api.codacy.com/project/badge/Grade/f2f0d0b009384c8aba7deacb39b7b541)](https://www.codacy.com/app/Llambi/Loader_e4a?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=Arquisoft/Loader_e4a&amp;utm_campaign=Badge_Grade)
+[![codecov](https://codecov.io/gh/Arquisoft/Loader_e4a/branch/master/graph/badge.svg)](https://codecov.io/gh/Arquisoft/Loader_e4a)
+
 Se trata de un sistema Informático de análisis de incidencias que estará dividido en dos módulos:
 * **Loader**: Cargará los datos de los agentes que podrán enviar incidencias al sistema. Podrá haber diferentes tipos de agentes: personas físicas, entidades, sensores, etc.
 Cada tipo de usuario estará identificado por una palabra clave. 
