@@ -1,4 +1,4 @@
-* [Home](https://github.com/Llambi/4ALoader/wiki)
-* [Documentación](https://github.com/Llambi/4ALoader/wiki/Documentacion)
-* [Tests Info](https://github.com/Llambi/4ALoader/wiki/Tests-Info)
+* [Home](https://github.com/Arquisoft/Loader_e4a/wiki)
+* [Documentación](https://github.com/Arquisoft/Loader_e4a/wiki/Documentacion)
+* [Tests Info](https://github.com/Arquisoft/Loader_e4a/wiki/Tests-Info)
   
