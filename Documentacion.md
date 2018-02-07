@@ -57,7 +57,7 @@ En los próximos entregables, los estudiantes crearán la arquitectura e impleme
 La gestión de usuarios se hará siguiendo un esquema de dos partes:
  
 * **Loader**: Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
-* **Agent**: consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
+* **Agents**: consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
 
 <a name="Loader"></a>
 ### Loader 
@@ -150,7 +150,7 @@ Así pues, la lista de stakeholders queda:
 | ST-01 | Alumnos que realizan la práctica (ambos grupos) | Ambos |
 | ST-02 | Administrador del Sistema | Carga de ficheros | 
 | ST-03 | Agentes | Comprobaciones de los datos | 
-| ST-04 | Responsables políticos del portal | Comprobaciones de los datos | 
+| ST-04 | Servicios de atención ciudadana | Comprobaciones de los datos | 
 | ST-05 | Profesores de la asignatura | Ambos |  
 
 > Tabla 1. Lista de Stakeholders e intereses
@@ -186,10 +186,10 @@ Entre sus objetivos están:
 *	Ser capaz de consultar el estado del sistema
 *	Ser capaz de cambiar su información en el sistema, por ejemplo, la clave (Opcional)
 
-<a name="Politicos"></a>
-### Responsables políticos del portal
+<a name="Servicios"></a>
+### Servicios de atención ciudadana
 
-Está formado por el equipo que se encarga de explotar los resultados de la participación ciudadana en el portal. Entre sus objetivos están:
+Está formado por los diferentes organismos públicos que podrán usar el sistema para subsanar las incidencias presentadas por los distintos agentes.  
 *	Disponer de información sobre lo que ocurre en el portal tan pronto como sea posible.
 *	Utilizar tecnologías fáciles de usar e interoperables con otros sistemas.
 
@@ -210,7 +210,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 * Disponibilidad
   * Disponibilidad del sistema para consultar datos 24x7.
 * Modificabilidad
-  * Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de ciudadanos para ficheros con nuevos campos o incluso otro tipo de ficheros.
+  * Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de agentes para ficheros con nuevos campos o incluso otro tipo de ficheros.
   * Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log
   * Facilidad para modificar partes de la aplicación: otros formatos de salida para las cartas personales
   * Facilidad de cambio de diversas partes de la aplicación: Permitir el cambio de contraseña, permitir el cambio de email,…
@@ -226,7 +226,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 * Usabilidad
   * El sistema de carga de datos debe poder ser usado por usuarios administradores de sistema familiarizados con herramientas tipo Unix.
 * Interoperabilidad
-  * El presente sistema será usado por el Sistema de Participación Ciudadana, el cual delegará en el sistema actual la gestión de usuarios. El subsistema Participants deberá ser utilizado por un proceso automático para consultar el estado de los usuarios que quieran participar.
+  * El presente sistema será usado por el Sistema de Gestión de Usuarios, el cual delegará en el sistema actual la gestión de agentes. El subsistema Loader deberá ser utilizado por un proceso automático para consultar el estado de los usuarios que quieran publicar incidencias.
 * Simplicidad
   * Los dos sub-sistemas deberán ser simples y fáciles de desarrollar
 * Desplegabilidad
@@ -309,7 +309,7 @@ Para describir la solución se utilizarán diagramas contextuales y texto.
 La aplicación está partida en dos procesos:
 
 * [Loader](#Loader): Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
-* [Participants](#Participants): Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
+* [Agents](#Agents): Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
 
 Ambos se integran usando el arquitectónico de datos compartidos.
 En el diagrama de contexto de la Figura 1, se muestran las principales interfaces de cada sistema. El subsistema DataBase es común a ambos grupos, por tanto, hay que acordar la tecnología, el modelo de base de datos y el modo de acceso.

@@ -6,7 +6,7 @@ Cada tipo de usuario estará identificado por una palabra clave.
 * **Agents**: Servicio Web _REST_ que permitirá consultar y
 obtener información de los agentes, anteriormente citados, que participan en el sistema.
 
-En este repositorio nos centraremos en el desarrollo del módulo Loader.
+En este repositorio nos centraremos en el desarrollo de ambos módulos, Loader y Agents.
 
 ## Authors originales
 
@@ -22,10 +22,11 @@ En este repositorio nos centraremos en el desarrollo del módulo Loader.
 
 ## Authors modificacion
 
-* Pablo Amorin Triana (UO237060)
+* Pablo Amorín Triana (UO237060)
 * Hugo Perez Fernandez (UO250708)
 * Ivan Casielles Alvarez (UO251063)
 * Mirza Ojeda Vieira (UO251443)
 * Antonio Payá González (UO251065)
 * Pablo Fernández Pérez (UO245015)
 * Gonzalo Collada Vázquez (UO252066)
+* Paloma Sierra Bonet (UO232919)
