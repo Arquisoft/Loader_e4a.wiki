@@ -314,9 +314,8 @@ La aplicación está partida en dos procesos:
 Ambos se integran usando el arquitectónico de datos compartidos.
 En el diagrama de contexto de la Figura 1, se muestran las principales interfaces de cada sistema. El subsistema DataBase es común a ambos grupos, por tanto, hay que acordar la tecnología, el modelo de base de datos y el modo de acceso.
 
->  CAMBIAR IMÁGEN
 
-![Contexto de negocio del sistema](https://unioviedo-my.sharepoint.com/:i:/g/personal/uo251065_uniovi_es/ESj1eKo7EHFEgMT9mSgqjIQBKTzOb1PiMOKB01JSLFP_bQ?e=9vye6M)
+![Contexto de negocio del sistema](./images/DiagramaUso1.jpg)
 
 > Figura 1. Contexto de negocio del sistema
 
@@ -549,9 +548,8 @@ Ver el contexto [aquí](#Contexto)
 <a name="PresentacionAgents"></a>
 ### Presentación principal
 
-> CAMBIAR IMÁGEN
 
-![Context view](urlImagen)
+![Vista Agents](./images/ImagenDiagrama.jpg)
 
 >Figura 5. Vista Agents
 
