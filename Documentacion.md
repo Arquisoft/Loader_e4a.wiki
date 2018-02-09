@@ -99,29 +99,36 @@ Por ultimo se plantearán posibles ampliaciones para este módulo:
 * Se puede extender el sistema para contemplar aspectos de seguridad.
 
 <a name="Agent"></a>
-### Agent 
-
-Los usuarios deben poder acceder al sistema para comprobar que han sido dados de alta, a partir de la información recibida por email (opcionalmente también por carta). Para ello se creará un servicio web muy simple que toma como parámetros codificados en una llamada POST el nombre de usuario y la clave, y devuelva información sobre los datos que figuran sobre el ciudadano en el sistema en caso correcto o informe del error en case incorrecto. Tanto los parámetros como la respuesta se enviarán en formato JSON. 
+### Agents
+ Este módulo consiste en un servicio Web REST que permitirá consultar y
+obtener información de los agentes que participan en el sistema. El servicio Web está pensado para ser
+utilizado por agentes que puedan conectarse al sistema, por lo que la entrada serán ficheros en formato
+JSON y las respuestas también serán en formato JSON.
 
 Al igual que el año pasado, este sistema podrá disponer de un subsistema de acceso a través de Web para actualizar la clave de cada usuario. Opcionalmente, podrán actualizarse otros campos de los usuarios.
 El formato de las invocaciones al sistema es el siguiente (obsérvese que se han modificado 2 campos respecto al año pasado):
-{"login": usuario, "password": password, "kind": tipo de agente}
+
+       { "login": Usuario,
+         "password": password,
+         "kind": tipo de agente,}
+
 En caso de que la combinación login/password/kind aparezca en la base de datos, se devolverá la siguiente
 información:
+
        { "name": Nombre,
          "location": Coordenadas (opcional),
-         "email": Email
+         "email": Email,
          "id": identificador,
          "kind": tipo de usuario,
-         "kindCode": código numérico del tipo de usuario,
-}
+         "kindCode": código numérico del tipo de usuario,}
+
 El campo "kindCode" se obtiene a partir de un fichero maestro en formato CSV que se ha descrito en la sección anterior.
 
 Por ultimo se plantearán posibles ampliaciones para este módulo:
 
 * Se puede crear un sencillo interfaz de acceso en HTML para que los usuarios puedan entrar en el sistema, consultar su información o incluso modificar algunos datos.
 * Mediante negociación de contenido, se podrán devolver otros formatos como XML
-* Se puede extender la funcionalidad para que el servicio web permita cambiar la clave de acceso al sistema y/o el email, en este último caso deberá haber un proceso de verificación de email.
+* Se puede extender la funcionalidad para que el servicio web permita cambiar otros campos distintos del agente, además de la contraseña del mismo.
 * Se puede extender el sistema para contemplar aspectos de seguridad. 
 
 <a name="Metodologia"></a>
@@ -150,7 +157,7 @@ Así pues, la lista de stakeholders queda:
 | ST-01 | Alumnos que realizan la práctica (ambos grupos) | Ambos |
 | ST-02 | Administrador del Sistema | Carga de ficheros | 
 | ST-03 | Agentes | Comprobaciones de los datos | 
-| ST-04 | Servicios de atención ciudadana | Comprobaciones de los datos | 
+| ST-04 | Responsables políticos del portal | Comprobaciones de los datos | 
 | ST-05 | Profesores de la asignatura | Ambos |  
 
 > Tabla 1. Lista de Stakeholders e intereses
@@ -183,8 +190,9 @@ Son los usuarios finales del sistema.
 Entre sus objetivos están:
 *	Sencillez de acceso a los datos.
 *	Ser capaz de acceder desde su casa de una forma segura. 
-*	Ser capaz de consultar el estado del sistema
-*	Ser capaz de cambiar su información en el sistema, por ejemplo, la clave (Opcional)
+*	Ser capaz de consultar el estado del sistema.
+*	Ser capaz de actualizar la clave de cada usuario.
+*	Ser capaz de actualizar otros campos de los usuarios.(Opcional)
 
 <a name="Servicios"></a>
 ### Servicios de atención ciudadana
@@ -213,7 +221,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
   * Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de agentes para ficheros con nuevos campos o incluso otro tipo de ficheros.
   * Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log
   * Facilidad para modificar partes de la aplicación: otros formatos de salida para las cartas personales
-  * Facilidad de cambio de diversas partes de la aplicación: Permitir el cambio de contraseña, permitir el cambio de email,…
+  * Facilidad de cambio de diversas partes de la aplicación: Permitir el cambio de contraseña, permitir el cambio de email, nombre y localización.
   * Facilidad para modificar partes de la aplicación: otros formatos, mediante negociación de contenido
 * Rendimiento
   * El rendimiento del proceso de carga de los ficheros es razonable
@@ -241,7 +249,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 | AT002 | Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de ciudadanos. | Modificabilidad | Loader |
 | AT003 | Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log | Modificabilidad | Loader |
 | AT004 | Facilidad para modificar partes de la aplicación: Añadir otros formatos de salida o de entrada | Modificabilidad | Loader |
-| AT005 | Facilidad de cambio de diversas partes de la aplicación: Permitir el cambio de contraseña, permitir el cambio de email, permitir el cambio de dirección postal. Permitir cambiar los campos JSON de entrada/salida | Modificabilidad | Agents |
+| AT005 | Facilidad de cambio de diversas partes de la aplicación: Permitir el cambio de contraseña, y como opcional, permitir el cambio de email, nombre y localización. Permitir cambiar los campos JSON de entrada/salida | Modificabilidad | Agents |
 | AT006 | Facilidad para cambiar partes de la aplicación: procesar y devolver información en otros formatos mediante negociación de contenido. | Modificabilidad | Agents |
 | AT007 | El rendimiento del proceso de carga de datos de los ficheros es razonable (no demasiado lento, pero tampoco crítico) | Rendimiento | Loader |
 | AT008 | El sistema debe garantizar la confidencialidad de los datos de los usuarios | Seguridad | Loader y Agents |
@@ -326,9 +334,8 @@ A destacar:
 * Los datos intercambiados usan formato JSON.
 * Los procesos de Agent y de Loader son asíncronos.
 
->  CAMBIAR IMÁGEN
 
-![Diagrama BPMN](https://unioviedo-my.sharepoint.com/:i:/g/personal/uo251065_uniovi_es/EYvvZ83PGvNEjN03vWAArUgBeOSmJsAiglynkm77brPqdQ?e=103gZk)
+![DiagramaBPMN](./images/DiagramaFigura2.jpg)
 
 > Figura 2. Diagrama BPMN
 
@@ -344,17 +351,17 @@ A continuación se muestra una tabla con la lista de escenarios identificados.
 | 1 | Sistema de incidencias | Realiza una petición de información sobre sus datos | Tiempo de ejecución | Agents| El sistema recibe la respuesta adecuada | La información es recibida en menos de 15 seg. A cualquier hora del día. | **AT001** |
 | 2 | Desarrollador | Se introduce un nuevo Parser | Desarrollo | Parser | La modificación es introducida adecuadamente | El sistema es compilado y pasa todas las pruebas | **AT002** |
 | 3 | Desarrollador | Se implementan nuevos registros para la generación de informes de error | Desarrollo | ReportWriter, DBUpdate y Parser | La opción es implementada con cambios mínimos que solamente afectan al módulo de generación de informes | Menos de un día de trabajo | **AT003** |
-| 4 | Desarrollador | Se añade un nuevo formato de salida | Desarrollo | Participants y DBManagement | Se incluye el nuevo formato con cambios mínimos en el código | Menos de un día de trabajo | **AT004** |
-| 5 | Desarrollador | Se introduce la opción de cambio de información de los participantes | Desarrollo | Agents y DBManagement | La información se cambia adecuadamente o se genera el error identificando el problema | Menos de un día de trabajo | **AT005** |
+| 4 | Desarrollador | Se añade un nuevo formato de salida | Desarrollo | Agents y DBManagement | Se incluye el nuevo formato con cambios mínimos en el código | Menos de un día de trabajo | **AT004** |
+| 5 | Desarrollador | Se introduce la opción de cambio de información de los agentes| Desarrollo | Agents y DBManagement | La información se cambia adecuadamente o se genera el error identificando el problema | Menos de un día de trabajo | **AT005** |
 | 6 | Desarrollador | Se añade un nuevo formato a los web-services | Desarrollo | Agents | Se implementa el nuevo formato | Menos de dos días de trabajo | **AT006** |
 | 7 | Administrador del Sistema | Cargar una hoja excel en el sistema (DB) | Tiempo de ejecución | Parser, DBUpdate and ReportWriter | Se carga una Excel sin errores en un tiempo razonable | &lt; 1 segundo por cada 10 ciudadanos | **AT007** |
 | 8 | Desarrollador | Cargar un sistema en el sistema (DB) | Desarrollo/Tiempo de ejecución | Parser, DBUpdate and ReportWriter (Optional) | La carga debe hacerse de manera segura | No es posible acceder a los datos personales de los usuarios salvo el administrador del sistema, que tampoco puede acceder a las contraseñas. | **AT008** |
-| 9 | Agentes| Accede a la aplicación | Tiempo de ejecución | Agents | Cada ciudadano puede acceder a sus datos, pero no a los datos de otros ciudadanos | El acceso a los datos se permite solamente cuando la información de email/contraseña son correctas. | **AT009** |
-| 10 | Administrador del Sistema | Carga un fichero Excel en la base de datos | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | El proceso de carga se realiza de una forma fiable y es posible chequear que los datos han sido cargados adecuadamente. | No hay errores en la base de datos ni registros duplicados. Ningún ciudadano tiene menos información que la requerida. | **AT010** |
+| 9 | Agentes| Accede a la aplicación | Tiempo de ejecución | Agents | Cada agente puede acceder a sus datos, pero no a los datos de otros agentes| El acceso a los datos se permite solamente cuando la información de usuario/contraseña/tipo son correctas. | **AT009** |
+| 10 | Administrador del Sistema | Carga un fichero Excel en la base de datos | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | El proceso de carga se realiza de una forma fiable y es posible chequear que los datos han sido cargados adecuadamente. | No hay errores en la base de datos ni registros duplicados. Ningún agente tiene menos información que la requerida. | **AT010** |
 | 11 | Administrador del Sistema | Carga un fichero Excel en la base de datos | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | El proceso de carga se comporta de una forma habitual y las opciones son fáciles de comprender | El sistema muestra ayuda si el usuario la solicita. Los mensajes de error y otra información son comprensibles por personal técnico | **AT011** |
-| 12 | Sistema de Participación Ciudadana | Accede al servicio Web | Tiempo de ejecución | Agents | El sistema de Participación Ciudadana solicita información sobre un usuario pasando una combinación de email y contraseña | Se envía respuesta 200 OK si la combinación aparece en el sistema o error en caso contrario | **AT012** |
+| 12 | Sistema de Participación Ciudadana | Accede al servicio Web | Tiempo de ejecución | Agents | El sistema de Participación Ciudadana solicita información sobre un usuario pasando una combinación de usuario, contraseña y tipo | Se envía respuesta 200 OK si la combinación aparece en el sistema o error en caso contrario | **AT012** |
 | 13 | Desarrollador | Implementa el sistema | Desarrollo | Agents, Loader | Los desarrolladores pueden implementar el sistema | El sistema puede implementarse en 2 semanas | **AT013** |
-| 14 | Administrador del Sistema | Despliega el sistema | Despliegue | CitizensLoader, Participants | El sistema es desplegado en un entorno de producción | El sistema puede desplegarse en menos de una hora | **AT014** |
+| 14 | Administrador del Sistema | Despliega el sistema | Despliegue | Loader, Agents | El sistema es desplegado en un entorno de producción | El sistema puede desplegarse en menos de una hora | **AT014** |
 
 > Tabla 6. Lista de escenarios de calidad
 
@@ -379,11 +386,9 @@ La vista de sistema describe los dos subsistemas en interacción, así como sus 
 <a name="PresentacionPrincipal"></a>
 #### Presentación Principal
 
-> CAMBIAR IMÁGEN
 
-![Context view](urlImagen)
+En este caso como los dos subsistemas no interaccionan más que a través de la base de datos, se carece de una vista del sistema adecuada.
 
->Figura 3. Context view
 
 <a name="CatalogoElementos"></a>
 #### Catálogo de elementos
@@ -394,16 +399,16 @@ La vista de sistema describe los dos subsistemas en interacción, así como sus 
 | Elemento | Propiedades |
 | --- | --- |
 | Loader | Se encarga de la introducción de las listas de agentes en el sistema. Lee un fichero con los datos de los agentes. Crea las claves. Añade los emails para los agentes dados de alta. |
-| Agents | Es el módulo usado por los participantes para comprobar que han sido dados de alta y opcionalmente para hacer el cambio de clave u otros datos. |
+| Agents | Es el módulo usado por los agentes para comprobar que han sido dados de alta y opcionalmente para hacer el cambio de clave u otros datos. |
 | DataBase | Este módulo encapsula los accesos a la base de datos. |
 
 ####	Relaciones
 Los datos de los ciudadanos se introducen en el sistema a través de la interface ReadList del módulo CitizensLoader. Para cada usuario, se crea una clave y se emite un email con todos los datos del usuario.
 
 Posteriormente se envían a la base de datos a través de la interfaz UpdateDB del módulo DataBase.
-El módulo Participants permite al usuario entrar en sesión a través del servicio web GetParticipantInfo para comprobar sus datos. Para ello, Participants pide los datos al módulo DataBase a través de la interfaz GetParticipant.
+El módulo Agents permite al usuario entrar en sesión a través del servicio web GetAgent para comprobar sus datos. Para ello, Agents pide los datos al módulo DataBase a través de la interfaz GetAgent.
 
-Opcionalmente se puede implementar la interface ChangeInfo que permite al usuario cambiar su clave u otros datos, para este fin, el módulo Participants solicita al módulo DataBase el cambio de clave a través de la clase UpdateInfo.
+Opcionalmente se puede implementar la interface ChangeInfo que permite al usuario cambiar otros datos,además de la contraseña, para este fin, el módulo Agents solicita al módulo DataBase el cambio de clave a través de la clase UpdateInfo.
 
 #### Interfaces / Puertos
 
@@ -420,8 +425,8 @@ Opcionalmente se puede implementar la interface ChangeInfo que permite al usuari
 ##### DataBase
 | Interfaz | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| GetAgent | Interface | Invocación a Método | Devuelve los datos de un ciudadano. |
-| UpdateDB | Interface | Invocación a Método | Inserta en la base de datos los datos de un ciudadano, incluida su contraseña |
+| GetAgent | Interface | Invocación a Método | Devuelve los datos de un agente. |
+| UpdateDB | Interface | Invocación a Método | Inserta en la base de datos los datos de un agente, incluida su contraseña |
 | UpdateInfo | Interface | Invocación a Método | Actualiza la clave del usuario en la base de datos. |
 
 #### Comportamiento
@@ -436,7 +441,7 @@ Además, puede hacer las siguientes opciones:
 *	Opcionalmente si el fichero viniera con errores, se detectarían y se enviarían los datos a un fichero de LOG para su posterior tratamiento.
 *	Opcionalmente el parser de los datos de entrada debería ser configurable para permitir datos en diferentes formatos (Excel, TXT, etc.)
 
-##### Participants
+##### Agents
 
 Permite a los usuarios poder acceder al sistema para comprobar que han sido dados de alta, usando la información recibida en el email. Los usuarios podrían no acceder directamente mediante un navegador Web, sino a través de un sistema externo que invoca el módulo como un servicio Web.
 
@@ -453,9 +458,7 @@ La vista de Citizen Reader muestra el primer nivel de descripción de los compon
 <a name="LoaderPresentacion"></a>
 ### Presentacion principal
 
-> CAMBIAR IMÁGEN
-
-![Context view](urlImagen)
+![Vista principal de Loader](./images/LoaderPrincipal.png)
 
 >Figura 4. Vista Loader
 
@@ -558,15 +561,15 @@ Ver el contexto [aquí](#Contexto)
 
 | Elemento | Propiedades |
 |--|--|
-| Agents | Se accede a través de dos servicios web: GetAgent, que permite al agente acceder a sus datos en el sistema y (opcional) ChangeInfo que permite al usuario cambiar su clave de acceso u otros datos. |
+| Agents | Se accede a través de dos servicios web: GetAgent, que permite al agente acceder a sus datos en el sistema y ChangeInfo que permite al usuario cambiar su clave de acceso u (Opcional)otros datos. |
 | DBManagement | Se accede a través de dos interfaces: GetAgent, que devuelve los datos de un ciudadano en la base de datos y (opcional) UpdateInfo, para actualizar un cambio de clave en la base de datos. |
 
 <a name="RelacionesAgents"></a>
 #### Relaciones
 
-El Sistema de Incidencias invoca Agents utilizando una llamada a un servicio web que es procesada por GetAgentInfo (enviado email/contraseña) y éste accede a los datos encapsulados en DBManagement mediante la interface GetAgent. Si la combinación email/contraseña es correcta se devuelve la información del usuario en formato JSON. 
+El Sistema de Incidencias invoca Agents utilizando una llamada a un servicio web que es procesada por GetAgentInfo (enviado usuario/contraseña/tipo) y éste accede a los datos encapsulados en DBManagement mediante la interface GetAgent. Si la combinación usuario/contraseña/tipo es correcta se devuelve la información del usuario en formato JSON. 
 
-Opcionalmente el usuario (Agent) accede a Agents de forma manual al servicio web ChangeInfo enviado usuario/password/newPasswod) y éste llama a la interface UpdateInfo para modificar la clave a través del componente DBManagement.
+El usuario (Agent) accede a Agents de forma manual al servicio web ChangeInfo enviado usuario/password/newPasswod y éste llama a la interface UpdateInfo para modificar la clave a través del componente DBManagement.
 
 Además se podrán crear tantas interfaces como elementos a modificar o usar la anterior con algún tipo de código para definir los datos a modificar.
 
@@ -575,11 +578,11 @@ Además se podrán crear tantas interfaces como elementos a modificar o usar la 
 ##### Agents
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| GetAgentInfo  | Interface | Servicio Web | Permite el acceso a los datos de un agente mediante la combinación email/contraseña. |
+| GetAgentInfo  | Interface | Servicio Web | Permite el acceso a los datos de un agente mediante la combinación usuario/contraseña/tipo. |
 | GetPIP | GetPIP Port |  | Hace la validación del usuario antes de pedir los datos. |
-| ChangeInfo | Interface | Servicio Web | Permite el cambio de clave u otra información a un agente mediante una combinación de datos: email/contraseña/nuevaContraseña. |
+| ChangeInfo | Interface | Servicio Web | Permite el cambio de clave u otra información a un agente mediante una combinación de datos: email/contraseña/nuevaContraseña, email/contraseña/nuevoEmail ... |
 | ChangeIP | Port |  | Hace la validación del usuario antes de solicitar el cambio de clave. |
-| UpdateInfo | Interface (Requerida) | Invocación a Métodos | Solicita el cambio de clave para el usuario. |
+| UpdateInfo | Interface (Requerida) | Invocación a Métodos | Solicita el cambio de clave u otros campos para el usuario. |
 | UInfoR | Port |  |  |
 | GetAgent | Interface (Requerida) | Invocación a Métodos | Solicita la información para el usuario. |
 | GetPR | Port |  |  |
@@ -605,18 +608,23 @@ Implementa un servicio web REST para gestionar las peticiones de información so
 Donde <URIServicioWeb> representa la URI en la que está desplegado el servicio Web. La petición POST contiene datos JSON con la siguiente estructura:
  
 
-    {"login": email, "password": password}
+    {"login": usuario, "password": password, "kind": tipo de agente}
 
 En caso de que la combinación (email, password) aparezca en la base de datos, la respuesta será 200 OK con el cuerpo JSON de la forma: 
 
-    { "firstName": Nombre, 
-      "lastName": Apellidos, 
-      "edad": Edad (se calculará a partir de la fecha de nacimiento)
-      "ID": Número documento identificativo, 
-      "email": email 
+    { "name": Nombre,
+     "location": Coordenadas (opcional),
+     "email": Email
+     "id": identificador,
+     "kind": tipo de usuario,
+     "kindCode": código numérico del tipo de usuario,
+
+
+
+
     }
 
-En caso de que la combinación (email, password) no aparezca, la respuesta será “404 Not found”.
+En caso de que la combinación (usuario, contraseña y tipo) no aparezca, la respuesta será “404 Not found”.
 
 Opcionalmente se puede implementar un interfaz HTML para que el servicio Web pueda también ser utilizado por personas a través de un navegador Web convencional y ademas el servicio Web puede ser extendido para permitir a los usuarios cambiar su password. 
 
@@ -639,9 +647,9 @@ Las decisiones que han llevado a este diseño son:
 | 1 | AT001 | La utilización de un servicio web REST aprovecha de la tecnología HTTP y facilita el despliegue del sistema en infraestructuras de alta disponibilidad como pueden ser servidores Web, tanto locales como en la nube. |
 | 4 | AT004 | La encapsulación de las características del modelo que afectan a la base durante el desarrollo y la utilización de un framework basado en MVC facilitará el desarrollo de nuevas funcionalidades como las vistas basadas en HTML o el cambio de clave o nuevos servicios de los usuarios.  |
 | 6 | AT006 | La utilización del framework Spring Boot facilitará el desarrollo posterior de características comunes de la web como la negociación de contenido, dado que el framework ya contiene herramientas para su implementación.  |
-| 8 | AT008 | La restricción de acceso mediante email/password se considera suficientemente segura para este proceso. Las claves deberían almacenarse encriptadas. |
+| 8 | AT008 | La restricción de acceso mediante usuario/contraseña/tipo se considera suficientemente segura para este proceso. Las claves deberían almacenarse encriptadas. |
 | 9 | AT009 | El desarrollo de un servicio web REST basado en formatos JSON facilitará la creación de pruebas. El framework Spring Boot contiene varias herramientas para pruebas unitarias y de integración.  |
 | 12 | AT012 | El uso de un servicio web REST permitirá el acceso automático al sistema a través de software cliente.  |
-| 13 | AT013 | El API del servicio web es simple y contiene la funcionalidad mínima necesaria. La utilización del framework Spring Boot facilitará el desarrollo por los estudiantes dado que el framework tiene soluciones para toda la funcionalidad requerida.  |
+| 13 | AT013 | El API del servicio web es simple y contiene la funcionalidad mínima necesaria. La utilización del framework Spring Boot# Documentación de GestUsers: Sistema de Gestión de Usuarios.
 | 14 | AT014 | La utilización del framework Spring Boot facilita el despliegue. Hay varios ejemplos que muestran cómo desplegar aplicaciones basadas en Spring Boot en servidores de producción.  |
 
