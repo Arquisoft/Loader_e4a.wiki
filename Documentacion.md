@@ -467,7 +467,7 @@ La vista de Citizen Reader muestra el primer nivel de descripción de los compon
 <a name="LoaderPresentacion"></a>
 ### Presentacion principal
 
-![Vista principal de Loader](./images/LoaderPrincipal.png)
+![Vista principal de Loader](./images/LoaderPrincipal.jpg)
 
 >Figura 4. Vista Loader
 
