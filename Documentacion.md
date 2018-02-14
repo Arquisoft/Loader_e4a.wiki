@@ -45,7 +45,10 @@
 El objetivo de este documento es definir la estructura de una arquitectura para gestión de incidendias que pueda ser reutilizada. Aunque el sistema aquí descrito tiene funcionalidad propia, el objetivo es que pueda integrarse como parte de un sistema general de participación de diversos agentes.
 La arquitectura aquí descrita forma parte del primer entregable de la asignatura *[Arquitectura del Software](http://sies.uniovi.es/ofe-pod-jsf/web/asignatura/infoAsignatura.faces)*, impartida en el grado de *Ingeniería Informática del Software*, *[Escuela de Ingeniería Informática](https://ingenieriainformatica.uniovi.es/)*, *[Universidad de Oviedo](http://www.uniovi.es/)* por los autores de este documento. 
 
+El contenido de este documento se puede consultar actualizado en en la wiki del proyecto, par acceder a ello [pincha](https://github.com/Arquisoft/Loader_e4a/wiki/Documentacion)
+
 El sistema se ha descompuesto en dos partes: 
+
 * **[Loader](https://github.com/Arquisoft/Loader_e4a.git)**, Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
 * **[Agents](https://github.com/Arquisoft/Loader_e4a.git)**,  que consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema. 
 
@@ -169,52 +172,58 @@ Posteriormente se pasa a describir en más detalle cada uno.
 
 Se trata de los equipos de desarrollo.
 Entre sus objetivos están:
-*	Utilizar tecnologías y metodologías conocidas, minimizando los riesgos relacionados con el aprendizaje de las nuevas.
-*	Aprender técnicas de desarrollo de software de forma colaborativa y profesional.
-*	Utilización de tecnologías similares a las del grupo con quien deberán integrarse posteriormente para evitar incompatibilidades.
+
+* Utilizar tecnologías y metodologías conocidas, minimizando los riesgos relacionados con el aprendizaje de las nuevas.
+* Aprender técnicas de desarrollo de software de forma colaborativa y profesional.
+* Utilización de tecnologías similares a las del grupo con quien deberán integrarse posteriormente para evitar incompatibilidades.
 
 <a name="Administrador"></a>
 ### Administrador del Sistema
 
 Es la persona que carga los ficheros de datos.
 Entre sus objetivos están:
-*	Tecnologías sencillas de los ficheros de entrada.
-*	Ficheros que puedan leerse por los humanos.
-*	Ser capaz de automatizar el proceso de carga de listas de ciudadanos
-*	Ser capaz de depurar el proceso de carga en caso de errores
+
+* Tecnologías sencillas de los ficheros de entrada.
+* Ficheros que puedan leerse por los humanos.
+* Ser capaz de automatizar el proceso de carga de listas de ciudadanos
+* Ser capaz de depurar el proceso de carga en caso de errores
 
 <a name="Agentes"></a>
 ### Agentes
 
 Son los usuarios finales del sistema.
 Entre sus objetivos están:
-*	Sencillez de acceso a los datos.
-*	Ser capaz de acceder desde su casa de una forma segura. 
-*	Ser capaz de consultar el estado del sistema.
-*	Ser capaz de actualizar la clave de cada usuario.
-*	Ser capaz de actualizar otros campos de los usuarios.(Opcional)
+
+* Sencillez de acceso a los datos.
+* Ser capaz de acceder desde su casa de una forma segura. 
+* Ser capaz de consultar el estado del sistema.
+* Ser capaz de actualizar la clave de cada usuario.
+* Ser capaz de actualizar otros campos de los usuarios.(Opcional)
 
 <a name="Servicios"></a>
 ### Servicios de atención ciudadana
 
 Está formado por los diferentes organismos públicos que podrán usar el sistema para subsanar las incidencias presentadas por los distintos agentes.  
-*	Disponer de información sobre lo que ocurre en el portal tan pronto como sea posible.
-*	Utilizar tecnologías fáciles de usar e interoperables con otros sistemas.
+
+* Disponer de información sobre lo que ocurre en el portal tan pronto como sea posible.
+* Utilizar tecnologías fáciles de usar e interoperables con otros sistemas.
 
 <a name="Profesores"></a>
 ### Profesores de la asignatura
 
 Son los responsables de los resultados de la práctica.
 Entre sus objetivos están:
-*	Proponer tecnologías que ayuden a los estudiantes a adquirir habilidades relacionadas con la arquitectura del software mediante el desarrollo de un proyecto práctico.
-*	Introducir a los estudiantes en el desarrollo de software de forma colaborativa y profesional, mediante desarrollo basado en pruebas (TDD, test-driven design)
-*	Proponer un trabajo de desarrollo a partir de una documentación que pueda realizarse en el tiempo asignado por los estudiantes de la asignatura
-*	Mostrar a los estudiantes un ejemplo de documentación de arquitectura.
+
+* Proponer tecnologías que ayuden a los estudiantes a adquirir habilidades relacionadas con la arquitectura del software mediante el desarrollo de un proyecto práctico.
+* Introducir a los estudiantes en el desarrollo de software de forma colaborativa y profesional, mediante desarrollo basado en pruebas (TDD, test-driven design)
+* Proponer un trabajo de desarrollo a partir de una documentación que pueda realizarse en el tiempo asignado por los estudiantes de la asignatura
+* Mostrar a los estudiantes un ejemplo de documentación de arquitectura.
 
 <a name="Calidad"></a>
 ## Atributos de calidad
 
 Para el sistema se han identificado los siguientes atributos de calidad:
+
 * Disponibilidad
   * Disponibilidad del sistema para consultar datos 24x7.
 * Modificabilidad
@@ -458,7 +467,7 @@ La vista de Citizen Reader muestra el primer nivel de descripción de los compon
 <a name="LoaderPresentacion"></a>
 ### Presentacion principal
 
-![Vista principal de Loader](./images/LoaderPrincipal.jpg)
+![Vista principal de Loader](./images/LoaderPrincipal.png)
 
 >Figura 4. Vista Loader
 
@@ -503,33 +512,33 @@ De manera opcional si aparecen otras situaciones de error se pueden documentar u
 | WreportP | Port |  | Añade a los datos la hora y la fecha. |
 
 <a name="LoaderParser"></a>
-#####	Parser
+##### Parser
 Introduce las listas de ciudadanos en el sistema a partir de ficheros Excel formados por filas de ciudadanos, cada una con la siguiente información (excepto la primera fila que contiene las cabeceras):
 
-*Nombre (String)
-*Apellidos (String)
-*Fecha de nacimiento (Date)
-*Email (String con un formato acorde a las convenciones de correo electrónico)
-*NIF u otro número de documento identificativo (DNI, Tarjeta de residencia, etc.), (String formado por dígitos y letras)
-*Residencia / Dirección postal (String)
-*Nacionalidad (String)
+* Nombre (String)
+* Apellidos (String)
+* Fecha de nacimiento (Date)
+* Email (String con un formato acorde a las convenciones de correo electrónico)
+* NIF u otro número de documento identificativo (DNI, Tarjeta de residencia, etc.), (String formado por dígitos y letras)
+* Residencia / Dirección postal (String)
+* Nacionalidad (String)
 
 La invocación se hará mediante un programa batch ejecutado en línea de comando por el administrador del sistema. Durante la importación las listas de ciudadanos, se creará un usuario por cada ciudadano, cuyo nombre de usuario coincidirá con el correo electrónico y se generará una contraseña aleatoria. La combinación adecuada de email/contraseña permitirá al usuario entrar al sistema, acceder a su información y participar en el portal.
 Este componente también creará los emails personales comunicando al usuario que ha sido añadido al Portal de Participación Ciudadana, e informando de su clave de acceso.
 
-#####	DBUpdate
+##### DBUpdate
 Actualiza la base de datos. [Ver](#DataBase) .
 
-#####	ReportWriter
+##### ReportWriter
 Guarda en un fichero de texto la información de los errores producidos en el proceso de conversión. La información básica a guardar es:
 
-*Fecha
-*Hora
-*Fichero Excel de procedencia
-*Descripción del error (con toda la información necesaria)
+* Fecha
+* Hora
+* Fichero Excel de procedencia
+* Descripción del error (con toda la información necesaria)
 
 <a name="LoaderDiagrama"></a>
-###	Diagrama contextual
+### Diagrama contextual
 Ver el contexto [aquí](#Contexto)
 
 <a name="LoaderJustificacion"></a>
