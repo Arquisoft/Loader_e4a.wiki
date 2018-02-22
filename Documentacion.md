@@ -6,6 +6,7 @@
 2.  [Requisitos](#Requisitos)
     1.  [Loader](#Loader)
     2.  [Agent](#Agent)
+    3.  [InciManager](#InciManager)
 3.  [Metodología usada](#Metodologia)
 4.  [Identificación de Stakeholders](#Stakeholders)
     1.  [Alumnos que realizan la práctica](#Alumnos)
@@ -35,35 +36,43 @@
 		2.  [Catálogo de elementos](#CatalogoAgents)
 		3.  [Diagrama contextual](#DiagramaAgents)
 		4.  [Justificación de las decisiones](#JustificacionAgents)
+  3.  [InciManager](#VistaInciManager)
+  	1.  [Presentación principal](#PresentacionInciManager)
+  	2.  [Catálogo de elementos](#CatalogoInciManager)
+  	3.  [Diagrama contextual](#DiagramaInciManager)
+  	4.  [Justificación de las decisiones](#JustificacionInciManager)
 10.  Bibliografía
 
 ----------
 
 <a name="IntroduccionObjetivos"></a>
-## Introducción y Objetivos 
+## Introducción y Objetivos
 
 El objetivo de este documento es definir la estructura de una arquitectura para gestión de incidendias que pueda ser reutilizada. Aunque el sistema aquí descrito tiene funcionalidad propia, el objetivo es que pueda integrarse como parte de un sistema general de participación de diversos agentes.
-La arquitectura aquí descrita forma parte del primer entregable de la asignatura *[Arquitectura del Software](http://sies.uniovi.es/ofe-pod-jsf/web/asignatura/infoAsignatura.faces)*, impartida en el grado de *Ingeniería Informática del Software*, *[Escuela de Ingeniería Informática](https://ingenieriainformatica.uniovi.es/)*, *[Universidad de Oviedo](http://www.uniovi.es/)* por los autores de este documento. 
+La arquitectura aquí descrita forma parte del primer entregable de la asignatura *[Arquitectura del Software](http://sies.uniovi.es/ofe-pod-jsf/web/asignatura/infoAsignatura.faces)*, impartida en el grado de *Ingeniería Informática del Software*, *[Escuela de Ingeniería Informática](https://ingenieriainformatica.uniovi.es/)*, *[Universidad de Oviedo](http://www.uniovi.es/)* por los autores de este documento.
 
 El contenido de este documento se puede consultar actualizado en en la wiki del proyecto, par acceder a ello [pincha](https://github.com/Arquisoft/Loader_e4a/wiki/Documentacion)
 
-El sistema se ha descompuesto en dos partes: 
+El sistema se ha descompuesto de cuatro partes:
 
 * **[Loader](https://github.com/Arquisoft/Loader_e4a.git)**, Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
-* **[Agents](https://github.com/Arquisoft/Loader_e4a.git)**,  que consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema. 
+* **[Agents](https://github.com/Arquisoft/Loader_e4a.git)**,  que consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
+* **InciManager** Se encargará de tranmitar las incidencias que serán enviadas por los agentes. Este se comunicará con [Agents](https://github.com/Arquisoft/Loader_e4a.git) para comprobar que los agentes dados de alta en el sistema si tienen permisos para enviar incidencias.
 
-Los estudiantes deberán implementar el software descrito en este documento en dos equipos de 3-5 personas durante 3 semanas. Un equipo desarrollará el módulo Loader y otro equipo desarrollará el módulo Agents.
+Los estudiantes deberán implementar el software descrito en este documento en dos equipos de 3-5 personas durante 3 semanas. Un equipo desarrollará el módulo Loader e InciManager y otro equipo desarrollará el módulo Agents y InciDashboard.
+
 En los próximos entregables, los estudiantes crearán la arquitectura e implementarán un prototipo del resto del sistema de participación ciudadana del cual formará parte el sistema actual.
 
 <a name="Requisitos"></a>
-## Requisitos 
-La gestión de usuarios se hará siguiendo un esquema de dos partes:
- 
+## Requisitos
+La gestión de usuarios se hará siguiendo un esquema de cuatro partes:
+
 * **Loader**: Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
-* **Agents**: consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
+* **Agents**: Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
+* **InciManager**: Este módulo tranmitará las incidencias enviadas por los agentes y ademas comprobara que estos están dados de alta en el sistema y tienen permisos para el envio de las incidencias.
 
 <a name="Loader"></a>
-### Loader 
+### Loader
 
 A diferencia del curso pasado, hay diferentes tipos de agentes: personas físicas, entidades, sensores, etc. Cada tipo de usuario estará identificado por una palabra clave. Ejemplos de identificadores del tipo de agente son: "Ciudadano", "Entidad", "Sensor", etc.
 
@@ -78,7 +87,7 @@ puede ser el correo electrónico de la persona que lo administra.
 Este identificador será único en el sistema y será el nombre de usuario.
 * Tipo: Número entero que representa el tipo de agente.
 
-Durante la importación de estos datos se creará un usuario y una clave que le permita acceder al sistema para comprobar que está dado de alta. 
+Durante la importación de estos datos se creará un usuario y una clave que le permita acceder al sistema para comprobar que está dado de alta.
 
 Además del fichero Excel que contiene los datos de cada agente, el sistema utilizará un fichero maestro en formato CSV que contiene los tipos de agentes disponibles. El fichero tiene 2 campos separados por comas donde el primer campos es el código numérico y el segundo el nombre del tipo de usuario. Por ejemplo:
 
@@ -132,7 +141,53 @@ Por ultimo se plantearán posibles ampliaciones para este módulo:
 * Se puede crear un sencillo interfaz de acceso en HTML para que los usuarios puedan entrar en el sistema, consultar su información o incluso modificar algunos datos.
 * Mediante negociación de contenido, se podrán devolver otros formatos como XML
 * Se puede extender la funcionalidad para que el servicio web permita cambiar otros campos distintos del agente, además de la contraseña del mismo.
-* Se puede extender el sistema para contemplar aspectos de seguridad. 
+* Se puede extender el sistema para contemplar aspectos de seguridad.
+
+<a name="InciManager"></a>
+### Incidence Manager
+
+Este módulo se encarga de tramitar las incidencias que serán enviadas por los agentes. El módulo
+se comunicará con el módulo [Agent](#Agent) para chequear que los agentes están dados de alta en el sistema
+y tienen permisos para enviar incidencias.
+
+Pueden existir diferentes tipos de agentes para enviar incidencias: personas, entidades, sensores, etc. El
+tipo de agentes no está predeterminado, sino que se obtendrá del mismo fichero maestro descrito en el
+primer entregable.
+
+Cada incidencia puede contener los siguientes campos:
+
+* Nombre de usuario.
+* Password.
+* Nombre de la incidencia .
+* Descripción.
+* Localización (se obtendrá automáticamente del dispositivo si es posible).
+* Etiquetas(lista de palabras separadas por comas que permitirán categorizar las incidencias).
+* Información adicional(fotos, vídeos, etc.).
+
+Algunas incidencias podrán también contener una lista de campos con la forma
+_"propiedad/valor"_, donde el campo propiedad indica un nombre de propiedad, y el campo valor, indica el
+valor de dicha propiedad.
+
+En caso de que la combinación "nombre de usuario/password" sea incorrecta, las incidencias no serán
+procesadas y se informará del error. Si la combinación es correcta, se procesarán las incidencias y se enviará
+la incidencia procesada a Apache Kafka para su posterior análisis por parte del módulo [InciDashboard](#InciDashboard).
+
+Los sensores pueden estar enviando incidencias de forma continua dependiendo de cómo estén
+configurados.
+
+Las incidencias adquirirán un estado (abierta, en proceso, cerrada, anulada) así como otra información
+generada por el sistema (persona/entidad asignada para resolver la incidencia), comentarios sobre la
+incidencia realizados por los operarios, etc. Las incidencias también pueden tener una caducidad.
+
+El sistema solamente almacenará un subconjunto de las incidencias enviadas (por ejemplo las enviadas por
+personas o entidades, o algunos valores específicos enviados por los sensores). Las cuales podrán consultar
+las incidencias que han enviado utilizando el nombre de usuario y la clave asignadas en el módulo 1. Cada
+agente podrá tener acceso a todas las incidencias que ha enviado y realizar un seguimiento de las mismas.
+
+Por ultimo se podrán realizar alguna ampliaciones a esto módulo, como:
+
+* Crear una interfaz conversacional mediante un chat-bot qeu preguntara informacion sobre la incidencia al usuario.
+* Desarrollar un sistema de notificaciones de incidencias para los operarios.
 
 <a name="Metodologia"></a>
 ## Metodología usada
@@ -141,7 +196,7 @@ Se va a realizar un estudio de arquitectura siguiendo el método de ADD (Atribut
 
 La documentación sigue el esquema propuesto en la guía de aprendizaje de la asignatura y también se han tomado algunas secciones siguiendo las plantillas propuestas en [arc42](http://arc42.org/). Las plantillas actuales están en inglés y alemán, pero había una versión anterior con plantillas en español.
 
-Existe un proyecto que usa esas plantillas para documentar una arquitectura de software sencilla sobre una aplicación de gestión de rutas de bicicleta. La documentación está disponible en la Web. Se puede ver [aquí](http://biking.michael-simons.eu/docs/index.html). 
+Existe un proyecto que usa esas plantillas para documentar una arquitectura de software sencilla sobre una aplicación de gestión de rutas de bicicleta. La documentación está disponible en la Web. Se puede ver [aquí](http://biking.michael-simons.eu/docs/index.html).
 
 <a name="Stakeholders"></a>
 ## Identificación de Stakeholders
@@ -158,10 +213,10 @@ Así pues, la lista de stakeholders queda:
 | Código | Stakeholder | Intereses (Módulos) |
 |--|--|--|
 | ST-01 | Alumnos que realizan la práctica (ambos grupos) | Ambos |
-| ST-02 | Administrador del Sistema | Carga de ficheros | 
-| ST-03 | Agentes | Comprobaciones de los datos | 
-| ST-04 | Responsables políticos del portal | Comprobaciones de los datos | 
-| ST-05 | Profesores de la asignatura | Ambos |  
+| ST-02 | Administrador del Sistema | Carga de ficheros |
+| ST-03 | Agentes | Comprobaciones de los datos |
+| ST-04 | Responsables políticos del portal | Comprobaciones de los datos |
+| ST-05 | Profesores de la asignatura | Ambos |
 
 > Tabla 1. Lista de Stakeholders e intereses
 
@@ -195,7 +250,7 @@ Son los usuarios finales del sistema.
 Entre sus objetivos están:
 
 * Sencillez de acceso a los datos.
-* Ser capaz de acceder desde su casa de una forma segura. 
+* Ser capaz de acceder desde su casa de una forma segura.
 * Ser capaz de consultar el estado del sistema.
 * Ser capaz de actualizar la clave de cada usuario.
 * Ser capaz de actualizar otros campos de los usuarios.(Opcional)
@@ -203,7 +258,7 @@ Entre sus objetivos están:
 <a name="Servicios"></a>
 ### Servicios de atención ciudadana
 
-Está formado por los diferentes organismos públicos que podrán usar el sistema para subsanar las incidencias presentadas por los distintos agentes.  
+Está formado por los diferentes organismos públicos que podrán usar el sistema para subsanar las incidencias presentadas por los distintos agentes.
 
 * Disponer de información sobre lo que ocurre en el portal tan pronto como sea posible.
 * Utilizar tecnologías fáciles de usar e interoperables con otros sistemas.
@@ -484,7 +539,7 @@ La vista de Citizen Reader muestra el primer nivel de descripción de los compon
 #### Relaciones
 
 El componente Parser recibe el fichero de entrada en Excel y mediante un parser convierte éste en objetos. Añade a éstos objetos el email y el password, y lo añade a la base de datos utilizando el componente DBUpdate.
-Si se producen errores en la carga de datos (DNI duplicados, campo DNI vacío, etc.) o si el componente de la base de datos devuelve un error, esta información se escribe en un fichero de LOG mediante la interface WriteReport y el componente ReportWriter. 
+Si se producen errores en la carga de datos (DNI duplicados, campo DNI vacío, etc.) o si el componente de la base de datos devuelve un error, esta información se escribe en un fichero de LOG mediante la interface WriteReport y el componente ReportWriter.
 De manera opcional si aparecen otras situaciones de error se pueden documentar usando el mismo componente ReportWriter.
 
 #### Interfaces/Puertos
@@ -576,7 +631,7 @@ Ver el contexto [aquí](#Contexto)
 <a name="RelacionesAgents"></a>
 #### Relaciones
 
-El Sistema de Incidencias invoca Agents utilizando una llamada a un servicio web que es procesada por GetAgentInfo (enviado usuario/contraseña/tipo) y éste accede a los datos encapsulados en DBManagement mediante la interface GetAgent. Si la combinación usuario/contraseña/tipo es correcta se devuelve la información del usuario en formato JSON. 
+El Sistema de Incidencias invoca Agents utilizando una llamada a un servicio web que es procesada por GetAgentInfo (enviado usuario/contraseña/tipo) y éste accede a los datos encapsulados en DBManagement mediante la interface GetAgent. Si la combinación usuario/contraseña/tipo es correcta se devuelve la información del usuario en formato JSON.
 
 El usuario (Agent) accede a Agents de forma manual al servicio web ChangeInfo enviado usuario/password/newPasswod y éste llama a la interface UpdateInfo para modificar la clave a través del componente DBManagement.
 
@@ -615,11 +670,11 @@ Implementa un servicio web REST para gestionar las peticiones de información so
     <URIServicioWeb>/user
 
 Donde <URIServicioWeb> representa la URI en la que está desplegado el servicio Web. La petición POST contiene datos JSON con la siguiente estructura:
- 
+
 
     {"login": usuario, "password": password, "kind": tipo de agente}
 
-En caso de que la combinación (email, password) aparezca en la base de datos, la respuesta será 200 OK con el cuerpo JSON de la forma: 
+En caso de que la combinación (email, password) aparezca en la base de datos, la respuesta será 200 OK con el cuerpo JSON de la forma:
 
     { "name": Nombre,
      "location": Coordenadas (opcional),
@@ -635,7 +690,7 @@ En caso de que la combinación (email, password) aparezca en la base de datos, l
 
 En caso de que la combinación (usuario, contraseña y tipo) no aparezca, la respuesta será “404 Not found”.
 
-Opcionalmente se puede implementar un interfaz HTML para que el servicio Web pueda también ser utilizado por personas a través de un navegador Web convencional y ademas el servicio Web puede ser extendido para permitir a los usuarios cambiar su password. 
+Opcionalmente se puede implementar un interfaz HTML para que el servicio Web pueda también ser utilizado por personas a través de un navegador Web convencional y ademas el servicio Web puede ser extendido para permitir a los usuarios cambiar su password.
 
 ##### DBManagement
 
@@ -661,4 +716,3 @@ Las decisiones que han llevado a este diseño son:
 | 12 | AT012 | El uso de un servicio web REST permitirá el acceso automático al sistema a través de software cliente.  |
 | 13 | AT013 | El API del servicio web es simple y contiene la funcionalidad mínima necesaria. La utilización del framework Spring Boot# Documentación de GestUsers: Sistema de Gestión de Usuarios.
 | 14 | AT014 | La utilización del framework Spring Boot facilita el despliegue. Hay varios ejemplos que muestran cómo desplegar aplicaciones basadas en Spring Boot en servidores de producción.  |
-
