@@ -1,4 +1,4 @@
-# **Wiki GestUsers**
+﻿# **Wiki GestUsers**
 
 Se trata de un sistema Informático de análisis de incidencias que estará dividido en cuatro módulos:
 
@@ -28,6 +28,6 @@ En este repositorio nos centraremos en el desarrollo de ambos módulos, Loader y
 
 * Pablo Amorín Triana (UO237060)
 * Hugo Perez Fernandez (UO250708)
-* Ivan Casielles Alvarez (UO251063)
+* Iván Casielles Alvarez (UO251063)
 * Mirza Ojeda Vieira (UO251443)
 * Antonio Payá González (UO251065)
