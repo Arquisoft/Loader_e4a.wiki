@@ -400,7 +400,7 @@ A destacar:
 * Los procesos de Agent y de Loader son asíncronos.
 
 
-![DiagramaBPMN](./images/DiagramaFigura2.jpg)
+![DiagramaBPMN](./images/BPMN.jpg)
 
 > Figura 2. Diagrama BPMN
 
