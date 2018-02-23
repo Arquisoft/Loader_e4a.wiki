@@ -36,7 +36,7 @@
 		2.  [Catálogo de elementos](#CatalogoAgents)
 		3.  [Diagrama contextual](#DiagramaAgents)
 		4.  [Justificación de las decisiones](#JustificacionAgents)
-  3.  [InciManager](#VistaInciManager)
+  4.  [InciManager](#VistaInciManager)
   	1.  [Presentación principal](#PresentacionInciManager)
   	2.  [Catálogo de elementos](#CatalogoInciManager)
   	3.  [Diagrama contextual](#DiagramaInciManager)
