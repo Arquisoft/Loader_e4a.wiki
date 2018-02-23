@@ -378,16 +378,17 @@ Para realizar esta aplicación existen las siguientes restricciones:
 ## Ámbito del sistema y contexto
 
 Para describir la solución se utilizarán diagramas contextuales y texto.
-La aplicación está partida en dos procesos:
+La aplicación está partida en cuatro procesos:
 
 * [Loader](#Loader): Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
 * [Agents](#Agents): Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
+* [InciManager](#InciManager): Este módulo tranmitará las incidencias enviadas por los agentes y ademas comprobara que estos están dados de alta en el sistema y tienen permisos para el envio de las incidencias.
 
-Ambos se integran usando el arquitectónico de datos compartidos.
-En el diagrama de contexto de la Figura 1, se muestran las principales interfaces de cada sistema. El subsistema DataBase es común a ambos grupos, por tanto, hay que acordar la tecnología, el modelo de base de datos y el modo de acceso.
+Los cuatro se integran usando el sistema arquitectónico de datos compartidos.
+En el diagrama de contexto de la Figura 1, se muestran las principales interfaces de cada sistema. El subsistema DataBase es común a los modulos Loader y Agents, por tanto, hay que acordar la tecnología, el modelo de base de datos y el modo de acceso, por otra parte el modulo InciDashboard se comunicara con el modulo InciManager y esta a su vez se comunicará con Agents.
 
 
-![Contexto de negocio del sistema](./images/DiagramaUso1.jpg)
+![Contexto de negocio del sistema](./images/ContextoNegocio.jpg)
 
 > Figura 1. Contexto de negocio del sistema
 
@@ -399,7 +400,7 @@ A destacar:
 * Los procesos de Agent y de Loader son asíncronos.
 
 
-![DiagramaBPMN](./images/DiagramaFigura2.jpg)
+![DiagramaBPMN](./images/BPMN.jpg)
 
 > Figura 2. Diagrama BPMN
 
