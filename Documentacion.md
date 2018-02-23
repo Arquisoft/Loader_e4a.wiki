@@ -281,6 +281,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 
 * Disponibilidad
   * Disponibilidad del sistema para consultar datos 24x7.
+  * Disponibilidad del sistema para recibir incidencias 24x7.
 * Modificabilidad
   * Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de agentes para ficheros con nuevos campos o incluso otro tipo de ficheros.
   * Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log
@@ -292,17 +293,24 @@ Para el sistema se han identificado los siguientes atributos de calidad:
   * La consulta de información de un usuario por el servicio web debe ser rápida
 * Seguridad
   * Garantizar la confidencialidad de los datos.
+  * Cada agente verá solo sus incidencias.
+  * Cada agente podrá seguir sus incidencias.
 * Testabilidad
   * Debe ser posible chequear automáticamente que los datos del fichero se cargan adecuadamente
   * Debe ser posible chequear que el servicio Web se comporta de forma adecuada
 * Usabilidad
   * El sistema de carga de datos debe poder ser usado por usuarios administradores de sistema familiarizados con herramientas tipo Unix.
+  * (OPCIONAL) Habrá un chat-bot que ayude a las personas o entidades a rellenar la incidencia
 * Interoperabilidad
   * El presente sistema será usado por el Sistema de Gestión de Usuarios, el cual delegará en el sistema actual la gestión de agentes. El subsistema Loader deberá ser utilizado por un proceso automático para consultar el estado de los usuarios que quieran publicar incidencias.
 * Simplicidad
   * Los dos sub-sistemas deberán ser simples y fáciles de desarrollar
 * Desplegabilidad
   * El sistema debe ser fácilmente desplegable, especialmente en un servidor en la nube.
+* Confiabilidad
+  * El usuario y la clave tienen que ser correctos para que la incidencia sea valida
+* Integridad de datos
+
 
 <a name="ListaCalidad"></a>
 ### Lista de atributos de calidad
@@ -323,6 +331,12 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 | AT012 | El servicio Web debe poder ser utilizado por procesos automáticos que consulten el estado de un usuario | Interoperabilidad | Agents |
 | AT013 | El sistema debe ser sencillo y fácil de implementar | Simplicidad | Loader y Agents |
 | AT014 | El sistema debe ser fácilmente desplegable | Desplegabilidad | Loader y Agents |
+| AT015 | Disponibilidad del sistema para recibir incidencias 24x7 | Disponibilidad | InciManager |
+| AT016 | Chat-bot para rellenar incidencias | Usabilidad | InciManager |
+| AT017 | Usuario y clave correcto para validar incidencia | Confiabilidad | InciManager |
+| AT018 | Cada agente verá solo sus incidencias | Seguridad | InciManager |
+| AT019 | Cada agente solo seguirá sus incidencias | Seguridad | InciManager |
+
 
 <a name="CalidadInteresados"></a>
 ### Atributos de calidad e Interesados
@@ -345,6 +359,11 @@ Los diferentes atributos de calidad son de interés para alguno de los stakehold
 | AT012 | X |  |  | X | X |
 | AT013 | X |  |  | X | X |
 | AT014 | X | X |  |  | X |
+| AT015 | X |  | X | X | X |
+| AT016 | X |  | X |  | X |
+| AT017 | X |  |  | X | X |
+| AT018 | X |  | X |  | X |
+| AT019 | X |  | X |  | X |
 
 <a name="Restricciones"></a>
 ## Restricciones
