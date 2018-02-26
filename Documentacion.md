@@ -51,7 +51,7 @@
 El objetivo de este documento es definir la estructura de una arquitectura para gestión de incidendias que pueda ser reutilizada. Aunque el sistema aquí descrito tiene funcionalidad propia, el objetivo es que pueda integrarse como parte de un sistema general de participación de diversos agentes.
 La arquitectura aquí descrita forma parte del primer entregable de la asignatura *[Arquitectura del Software](http://sies.uniovi.es/ofe-pod-jsf/web/asignatura/infoAsignatura.faces)*, impartida en el grado de *Ingeniería Informática del Software*, *[Escuela de Ingeniería Informática](https://ingenieriainformatica.uniovi.es/)*, *[Universidad de Oviedo](http://www.uniovi.es/)* por los autores de este documento.
 
-El contenido de este documento se puede consultar actualizado en en la wiki del proyecto, par acceder a ello [pincha](https://github.com/Arquisoft/Loader_e4a/wiki/Documentacion)
+El contenido de este documento se puede consultar actualizado en la wiki del proyecto, para acceder a ello [pincha](https://github.com/Arquisoft/Loader_e4a/wiki/Documentacion)
 
 El sistema se ha descompuesto de cuatro partes:
 
