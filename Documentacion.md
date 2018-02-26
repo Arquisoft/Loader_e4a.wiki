@@ -283,7 +283,11 @@ Entre sus objetivos están:
 <a name="Operarios"></a>
 ### Operarios
 
+Son los usuarios que van a interaccionar con el cuadro de mandos.
+Entre sus objetivos están:
 
+* Tomar las decisiones cuando haya algun valor de una propiedad peligroso
+* Cambiar el estado de las incidencias según se vayan procesando
 
 <a name="Gestores"></a>
 ### Gestores del sistema
@@ -363,27 +367,27 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 
 Los diferentes atributos de calidad son de interés para alguno de los stakeholders. La siguiente tabla muestra la lista de intereses para el proyecto actual:
 
-| Atributos vs Interesados| ST-01 | ST-02 | ST-03 | ST-04 | ST-05 |
-|--|--|--|--|--|--|
-| AT001 | X |  | X | X | X |
-| AT002 | X | X |  |  | X |
-| AT003 | X | X |  |  | X |
-| AT004 | X | X |  |  | X |
-| AT005 | X |  | X |  | X |
-| AT006 | X |  | X | X | X |
-| AT007 | X | X |  |  | X |
-| AT008 | X | X |  |  | X |
-| AT009 | X | X |  |  | X |
-| AT010 | X |  | X | X | X |
-| AT011 | X | X |  |  | X |
-| AT012 | X |  |  | X | X |
-| AT013 | X |  |  | X | X |
-| AT014 | X | X |  |  | X |
-| AT015 | X |  | X | X | X |
-| AT016 | X |  | X |  | X |
-| AT017 | X |  |  | X | X |
-| AT018 | X |  | X |  | X |
-| AT019 | X |  | X |  | X |
+| Atributos vs Interesados| ST-01 | ST-02 | ST-03 | ST-04 | ST-05 | ST-06 | ST-07 |
+|--|--|--|--|--|--|--|--|
+| AT001 | X |  | X | X | X |  |  |
+| AT002 | X | X |  |  | X |  |  |
+| AT003 | X | X |  |  | X |  |  |
+| AT004 | X | X |  |  | X |  |  |
+| AT005 | X |  | X |  | X |  |  |
+| AT006 | X |  | X | X | X |  |  |
+| AT007 | X | X |  |  | X |  |  |
+| AT008 | X | X |  |  | X |  |  |
+| AT009 | X | X |  |  | X |  |  |
+| AT010 | X |  | X | X | X |  |  |
+| AT011 | X | X |  |  | X |  |  |
+| AT012 | X |  |  | X | X |  |  |
+| AT013 | X |  |  | X | X |  |  |
+| AT014 | X | X |  |  | X |  |  |
+| AT015 | X |  | X | X | X |  |  |
+| AT016 | X |  | X |  | X |  |  |
+| AT017 | X |  |  | X | X |  |  |
+| AT018 | X |  | X |  | X |  |  |
+| AT019 | X |  | X |  | X |  |  |   |
 
 <a name="Restricciones"></a>
 ## Restricciones
