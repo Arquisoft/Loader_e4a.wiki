@@ -14,6 +14,8 @@
     3.	[Agentes](#Agentes)
     4.	[Responsables políticos del portal](#Politicos)
     5.	[Profesores de la asignatura](#Profesores)
+    6.  [Operarios](#Operarios)
+    7.  [Gestores del sistema](#Gestores)
 5.  [Atributos de calidad](#Calidad)
 	1.  [Lista de atributos de calidad](#ListaCalidad)
 	2.  [Atributos de calidad e Interesados](#CalidadInteresados)
@@ -207,6 +209,8 @@ En este caso los stakeholders (personas interesadas) son:
 3. Ciudadanos
 4. Responsables políticos del portal
 5. Profesores de la asignatura
+6. Operarios
+7. Gestores del sistema
 
 Así pues, la lista de stakeholders queda:
 
@@ -217,6 +221,8 @@ Así pues, la lista de stakeholders queda:
 | ST-03 | Agentes | Comprobaciones de los datos |
 | ST-04 | Responsables políticos del portal | Comprobaciones de los datos |
 | ST-05 | Profesores de la asignatura | Ambos |
+| ST-06 | Operarios |  Incidence Dashboard |
+| ST-07 | Gestores del sistema | Incidence Dashboard |
 
 > Tabla 1. Lista de Stakeholders e intereses
 
@@ -273,6 +279,20 @@ Entre sus objetivos están:
 * Introducir a los estudiantes en el desarrollo de software de forma colaborativa y profesional, mediante desarrollo basado en pruebas (TDD, test-driven design)
 * Proponer un trabajo de desarrollo a partir de una documentación que pueda realizarse en el tiempo asignado por los estudiantes de la asignatura
 * Mostrar a los estudiantes un ejemplo de documentación de arquitectura.
+
+<a name="Operarios"></a>
+### Operarios
+
+
+
+<a name="Gestores"></a>
+### Gestores del sistema
+
+Son los que configuran el comportamiento del sistema de forma intereactiva.
+Entre sus objetivos están:
+
+* Asignar el tipo de incidendias a cada grupo de operarios.
+* Configurar los permisos de los diferentes operarios para asignar o gestionar incidendias.
 
 <a name="Calidad"></a>
 ## Atributos de calidad
