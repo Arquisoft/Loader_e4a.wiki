@@ -14,6 +14,8 @@
     3.	[Agentes](#Agentes)
     4.	[Responsables políticos del portal](#Politicos)
     5.	[Profesores de la asignatura](#Profesores)
+    6.  [Operarios](#Operarios)
+    7.  [Gestores del sistema](#Gestores)
 5.  [Atributos de calidad](#Calidad)
 	1.  [Lista de atributos de calidad](#ListaCalidad)
 	2.  [Atributos de calidad e Interesados](#CalidadInteresados)
@@ -207,6 +209,8 @@ En este caso los stakeholders (personas interesadas) son:
 3. Ciudadanos
 4. Responsables políticos del portal
 5. Profesores de la asignatura
+6. Operarios
+7. Gestores del sistema
 
 Así pues, la lista de stakeholders queda:
 
@@ -217,6 +221,8 @@ Así pues, la lista de stakeholders queda:
 | ST-03 | Agentes | Comprobaciones de los datos |
 | ST-04 | Responsables políticos del portal | Comprobaciones de los datos |
 | ST-05 | Profesores de la asignatura | Ambos |
+| ST-06 | Operarios |  Incidence Dashboard |
+| ST-07 | Gestores del sistema | Incidence Dashboard |
 
 > Tabla 1. Lista de Stakeholders e intereses
 
@@ -274,6 +280,24 @@ Entre sus objetivos están:
 * Proponer un trabajo de desarrollo a partir de una documentación que pueda realizarse en el tiempo asignado por los estudiantes de la asignatura
 * Mostrar a los estudiantes un ejemplo de documentación de arquitectura.
 
+<a name="Operarios"></a>
+### Operarios
+
+Son los usuarios que van a interaccionar con el cuadro de mandos.
+Entre sus objetivos están:
+
+* Tomar las decisiones cuando haya algun valor de una propiedad peligroso
+* Cambiar el estado de las incidencias según se vayan procesando
+
+<a name="Gestores"></a>
+### Gestores del sistema
+
+Son los que configuran el comportamiento del sistema de forma intereactiva.
+Entre sus objetivos están:
+
+* Asignar el tipo de incidendias a cada grupo de operarios.
+* Configurar los permisos de los diferentes operarios para asignar o gestionar incidendias.
+
 <a name="Calidad"></a>
 ## Atributos de calidad
 
@@ -281,6 +305,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 
 * Disponibilidad
   * Disponibilidad del sistema para consultar datos 24x7.
+  * Disponibilidad del sistema para recibir incidencias 24x7.
 * Modificabilidad
   * Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de agentes para ficheros con nuevos campos o incluso otro tipo de ficheros.
   * Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log
@@ -292,17 +317,24 @@ Para el sistema se han identificado los siguientes atributos de calidad:
   * La consulta de información de un usuario por el servicio web debe ser rápida
 * Seguridad
   * Garantizar la confidencialidad de los datos.
+  * Cada agente verá solo sus incidencias.
+  * Cada agente podrá seguir sus incidencias.
 * Testabilidad
   * Debe ser posible chequear automáticamente que los datos del fichero se cargan adecuadamente
   * Debe ser posible chequear que el servicio Web se comporta de forma adecuada
 * Usabilidad
   * El sistema de carga de datos debe poder ser usado por usuarios administradores de sistema familiarizados con herramientas tipo Unix.
+  * (OPCIONAL) Habrá un chat-bot que ayude a las personas o entidades a rellenar la incidencia
+  * (OPCIONAL) Sistema de notificaciones de incidendias que las enviará a los operarios que se asignen
 * Interoperabilidad
   * El presente sistema será usado por el Sistema de Gestión de Usuarios, el cual delegará en el sistema actual la gestión de agentes. El subsistema Loader deberá ser utilizado por un proceso automático para consultar el estado de los usuarios que quieran publicar incidencias.
 * Simplicidad
   * Los dos sub-sistemas deberán ser simples y fáciles de desarrollar
 * Desplegabilidad
   * El sistema debe ser fácilmente desplegable, especialmente en un servidor en la nube.
+* Confiabilidad
+  * El usuario y la clave tienen que ser correctos para que la incidencia sea valida
+
 
 <a name="ListaCalidad"></a>
 ### Lista de atributos de calidad
@@ -323,28 +355,41 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 | AT012 | El servicio Web debe poder ser utilizado por procesos automáticos que consulten el estado de un usuario | Interoperabilidad | Agents |
 | AT013 | El sistema debe ser sencillo y fácil de implementar | Simplicidad | Loader y Agents |
 | AT014 | El sistema debe ser fácilmente desplegable | Desplegabilidad | Loader y Agents |
+| AT015 | Disponibilidad del sistema para recibir incidencias 24x7 | Disponibilidad | InciManager |
+| AT016 | Usuario y clave correcto para validar incidencia | Confiabilidad | InciManager e InciDashboard |
+| AT017 | Cada agente verá solo sus incidencias | Seguridad | InciManager |
+| AT018 | Cada agente solo seguirá sus incidencias | Seguridad | InciManager |
+| AT019 | Chat-bot para rellenar incidencias | Usabilidad | InciManager |
+| AT020 | Sistema de notificaciones a operarios con incidencia asignada | Usabilidad | InciManager e InciDashboard |
+
 
 <a name="CalidadInteresados"></a>
 ### Atributos de calidad e Interesados
 
 Los diferentes atributos de calidad son de interés para alguno de los stakeholders. La siguiente tabla muestra la lista de intereses para el proyecto actual:
 
-| Atributos vs Interesados| ST-01 | ST-02 | ST-03 | ST-04 | ST-05 |
-|--|--|--|--|--|--|
-| AT001 | X |  | X | X | X |
-| AT002 | X | X |  |  | X |
-| AT003 | X | X |  |  | X |
-| AT004 | X | X |  |  | X |
-| AT005 | X |  | X |  | X |
-| AT006 | X |  | X | X | X |
-| AT007 | X | X |  |  | X |
-| AT008 | X | X |  |  | X |
-| AT009 | X | X |  |  | X |
-| AT010 | X |  | X | X | X |
-| AT011 | X | X |  |  | X |
-| AT012 | X |  |  | X | X |
-| AT013 | X |  |  | X | X |
-| AT014 | X | X |  |  | X |
+| Atributos vs Interesados| ST-01 | ST-02 | ST-03 | ST-04 | ST-05 | ST-06 | ST-07 |
+|--|--|--|--|--|--|--|--|
+| AT001 | X |  | X | X | X |  |  |
+| AT002 | X | X |  |  | X |  |  |
+| AT003 | X | X |  |  | X |  |  |
+| AT004 | X | X |  |  | X |  |  |
+| AT005 | X |  | X |  | X |  |  |
+| AT006 | X |  | X | X | X |  |  |
+| AT007 | X | X |  |  | X |  |  |
+| AT008 | X | X |  |  | X |  |  |
+| AT009 | X | X |  |  | X |  |  |
+| AT010 | X |  | X | X | X |  |  |
+| AT011 | X | X |  |  | X |  |  |
+| AT012 | X |  |  | X | X |  |  |
+| AT013 | X |  |  | X | X |  |  |
+| AT014 | X | X |  |  | X |  |  |
+| AT015 | X |  | X | X | X |  |  |
+| AT016 | X |  |  | X | X | X | X |
+| AT017 | X |  | X |  | X |  |  |
+| AT018 | X |  | X |  | X |  |  |
+| AT019 | X |  | X |  | X |  |  |
+| AT020 | X |  | X |  | X | X |  |  |
 
 <a name="Restricciones"></a>
 ## Restricciones
