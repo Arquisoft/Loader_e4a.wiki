@@ -325,6 +325,7 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 * Usabilidad
   * El sistema de carga de datos debe poder ser usado por usuarios administradores de sistema familiarizados con herramientas tipo Unix.
   * (OPCIONAL) Habrá un chat-bot que ayude a las personas o entidades a rellenar la incidencia
+  * (OPCIONAL) Sistema de notificaciones de incidendias que las enviará a los operarios que se asignen
 * Interoperabilidad
   * El presente sistema será usado por el Sistema de Gestión de Usuarios, el cual delegará en el sistema actual la gestión de agentes. El subsistema Loader deberá ser utilizado por un proceso automático para consultar el estado de los usuarios que quieran publicar incidencias.
 * Simplicidad
@@ -333,7 +334,6 @@ Para el sistema se han identificado los siguientes atributos de calidad:
   * El sistema debe ser fácilmente desplegable, especialmente en un servidor en la nube.
 * Confiabilidad
   * El usuario y la clave tienen que ser correctos para que la incidencia sea valida
-* Integridad de datos
 
 
 <a name="ListaCalidad"></a>
@@ -356,10 +356,11 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 | AT013 | El sistema debe ser sencillo y fácil de implementar | Simplicidad | Loader y Agents |
 | AT014 | El sistema debe ser fácilmente desplegable | Desplegabilidad | Loader y Agents |
 | AT015 | Disponibilidad del sistema para recibir incidencias 24x7 | Disponibilidad | InciManager |
-| AT016 | Chat-bot para rellenar incidencias | Usabilidad | InciManager |
-| AT017 | Usuario y clave correcto para validar incidencia | Confiabilidad | InciManager |
-| AT018 | Cada agente verá solo sus incidencias | Seguridad | InciManager |
-| AT019 | Cada agente solo seguirá sus incidencias | Seguridad | InciManager |
+| AT016 | Usuario y clave correcto para validar incidencia | Confiabilidad | InciManager e InciDashboard |
+| AT017 | Cada agente verá solo sus incidencias | Seguridad | InciManager |
+| AT018 | Cada agente solo seguirá sus incidencias | Seguridad | InciManager |
+| AT019 | Chat-bot para rellenar incidencias | Usabilidad | InciManager |
+| AT020 | Sistema de notificaciones a operarios con incidencia asignada | Usabilidad | InciManager e InciDashboard |
 
 
 <a name="CalidadInteresados"></a>
@@ -384,10 +385,11 @@ Los diferentes atributos de calidad son de interés para alguno de los stakehold
 | AT013 | X |  |  | X | X |  |  |
 | AT014 | X | X |  |  | X |  |  |
 | AT015 | X |  | X | X | X |  |  |
-| AT016 | X |  | X |  | X |  |  |
-| AT017 | X |  |  | X | X |  |  |
+| AT016 | X |  |  | X | X | X | X |
+| AT017 | X |  | X |  | X |  |  |
 | AT018 | X |  | X |  | X |  |  |
-| AT019 | X |  | X |  | X |  |  |   |
+| AT019 | X |  | X |  | X |  |  |
+| AT020 | X |  | X |  | X | X |  |  |
 
 <a name="Restricciones"></a>
 ## Restricciones
