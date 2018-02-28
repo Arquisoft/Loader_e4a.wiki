@@ -770,3 +770,92 @@ Las decisiones que han llevado a este diseño son:
 | 12 | AT012 | El uso de un servicio web REST permitirá el acceso automático al sistema a través de software cliente.  |
 | 13 | AT013 | El API del servicio web es simple y contiene la funcionalidad mínima necesaria. La utilización del framework Spring Boot# Documentación de GestUsers: Sistema de Gestión de Usuarios.
 | 14 | AT014 | La utilización del framework Spring Boot facilita el despliegue. Hay varios ejemplos que muestran cómo desplegar aplicaciones basadas en Spring Boot en servidores de producción.  |
+
+<a name="VistaInciManager"></a>
+## InciManager
+
+<a name="PresentacionInciManager"></a>
+### Presentación principal
+
+
+![Vista Agents](./images/InciManagerPrincipal.jpg)
+
+>Figura 6. Vista InciManager
+
+<a name="CatalogoInciManager"></a>
+### Catálogo de elementos
+| Elemento | Propiedades |
+|--|--|
+| Agents | Se encargará de verificar los datos del Agente que envía la Incidencia. Se utilizará la interfaz CheckAgent para confirmar la identidad del agente así como los permisos del mismo. |
+| InciProcessor | Recibirá las incidencias y se encargará de verificarlas, haciendo uso del modulo Agents. En el caso de que la incidencia sea correcta y el Agente que la envía tenga los permisos adecuados, el componente usará la interfaz ProcessIncidence para comunicar la incidencia y que la misma sea procesada por el sistema  |
+| KafkaAdapter   | Se encargará de publicar las incidencias una vez estén verificadas. Servirá de adaptador para el uso de Apache Kafka.   |
+
+<a name="RelacionesInciManager"></a>
+#### Relaciones
+
+Los agentes se comunicarán con el sistema de incidencias a través del componente InciProcessor, usando la interfaz NotifyIncidente.
+El componente InciProcessor, que como se ha comentado anteriormente, se encarga de validad la incidencia enviada, se comunicará con el módulo Agents utilizando la interfaz "CheckAgent". Una vez que haya validado la incidencia, haciendo uso de la interfaz ProcessIncidence, enviará al componente KafkaAdapter la información necesaria de la incidencia, para que este componente la comunique con el restro del sistema utilizando Apache Kafka.
+
+#### Interfaces/Puertos
+
+##### InciProcessor
+| Interface | Tipo | Tecnología | Propiedades |
+|--|--|--|--|
+| NotifyIncidente  | Interface | Servicio Web | Permite comunicar las incidencias mediante el envio de un archivo JSON. |
+
+##### Agents
+| Interface | Tipo | Tecnología | Propiedades |
+|--|--|--|--|
+| CheckAgent | Interface |  | Se encarga de validar que el agente tenga los permisos adecuados para enviar la incidencia. |
+
+##### KafkaAdapter
+| Interface | Tipo | Tecnología | Propiedades |
+|--|--|--|--|
+| ProcessIncidence | Interface | | Notifica al sistema la incidencia.|
+
+#### Comportamiento
+
+##### InciProcessor
+Implementa un servicio web REST para gestionar el envio de las incidencias al sistema. La petición principal será una petición HTTP POST que se realizará a la dirección:
+
+    <URIServicioWeb>/notify
+
+Donde <URIServicioWeb> representa la URI en la que está desplegado el servicio Web. La petición POST contiene datos JSON con la siguiente estructura:
+
+
+    { "login": usuario,
+      "password": password,
+      "name": nombre de la incidencia,
+      "description": Descripción de la incidencia,
+      "location": Localización del agente,
+      "labels": Etiquetas para categorizar las incidencias,
+      "aditionalInfo": Información adicional
+      "mapInfo" : {
+        key:value
+        key:value
+        ...
+      }
+    }
+
+En caso de que la combinación (email, password) aparezca en la base de datos, la respuesta será 200 OK con el cuerpo JSON de la forma:
+
+    { "name": Nombre,
+      "location": Coordenadas (opcional),
+      "id": identificador,
+      "state": estado de la incidencia
+    }
+
+En caso de que la combinación (usuario, contraseña) no aparezca, la respuesta será “404 Not found”.
+
+Opcionalmente se puede implementar un interfaz conversacional mediante un chat-bot que irá preguntando información al usuario sobre la incidencia que construirá el JSON con los valores proporcionados por el usuario.
+##### Agents
+
+Tendrá la funcionalidad necesaria para validar la existencia de los usuarios.
+
+##### KafkaAdapter
+
+Adaptará la información de la incidencia recibida para enviarla al sistema utilizando Apache Kafka.
+
+### Diagrama contextual
+
+Consultar el contexto [aquí](#Contexto)
