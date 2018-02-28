@@ -408,6 +408,8 @@ Para realizar esta aplicación existen las siguientes restricciones:
 | TC005 | El formato de salida de los emails personalizadas será texto plano | Con el fin de facilitar la implementación se propone generar cartas personalizadas mediante texto plano. El equipo de desarrollo puede opcionalmente implementar otros formatos  |
 | TC006 | Pruebas automáticas y desarrollo basado en pruebas | Las pruebas deberán ser ejecutables automáticamente. Se propone un desarrollo basado en pruebas así como la utilización de técnicas de integración continua |
 | TC007 | El servicio Web se implementará mediante el framework Spring Boot | El framework Spring Boot se basa en Spring, que es un framework Java muy popular en la industria. Existen muchos ejemplos y material de ayuda para facilitar el aprendizaje por parte de los estudiantes |
+| TC008 | Incidence Manager enviará las incidencias a Incidence Dashboard mediante Apache Kafka  | Apache Kafka es una plataforma distribuida de Streaming utilizada para construir plataformas de procesamiento en tiempo real y que permite publicar y suscribirse a flujos de información, guardar flujos de información en un modo tolerante a fallos y procesar los flujos de información en tiempo real |
+| TC009  | El formato en el que se enviarán las incidencias será JSON  | JavaScript Object Notation (JSON) es un formato basado en texto estándar para representar datos estructurados en la sintaxis de objetos de JavaScript.  |
 
 <a name="RestriccionesOrganizativas"></a>
 ### Restricciones organizativas
@@ -416,8 +418,8 @@ Para realizar esta aplicación existen las siguientes restricciones:
 | Codigo | Restricción | Motivación |
 |--|--|--|
 | OC001 | Cada sub-sistema será implementado por un equipo pequeño de estudiantes.  | El tamaño de los equipos será de unos 4 ó 5 estudiantes con el fin de que los estudiantes puedan aprender a desarrollar software de forma colaborativa mediante un proyecto simple. |
-| OC002 | La estructura de la base de datos será la misma para los 2 sub-sistemas | El pegamento entre los 2 sub-sistemas es la base de datos, cuya estructura debe ser acordada por los 2 equipos.  |
-| OC003 | El código fuente será gestionado mediante el sistema control de versiones Git en un repositorio público en github | Los sistemas de control de versiones son utilizados por la mayoría de las empresas de desarrollo de software. Github ofrece un software de gestión de proyectos muy potente   |
+| OC002 | La estructura de la base de datos será la misma para los 2 sub-sistemas | El "pegamento" entre los 2 sub-sistemas es la base de datos, cuya estructura debe ser acordada por los 2 equipos.  |
+| OC003 | El código fuente será gestionado mediante el sistema control de versiones Git en un repositorio público en github | Los sistemas de control de versiones son utilizados por la mayoría de las empresas de desarrollo de software. Github ofrece un software de gestión de proyectos muy potente |
 
 <a name="AmbitoSistemaContexto"></a>
 ## Ámbito del sistema y contexto
