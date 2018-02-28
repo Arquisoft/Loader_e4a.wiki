@@ -38,12 +38,12 @@
 		2.  [Catálogo de elementos](#CatalogoAgents)
 		3.  [Diagrama contextual](#DiagramaAgents)
 		4.  [Justificación de las decisiones](#JustificacionAgents)
-  4.  [InciManager](#VistaInciManager)
-  	1.  [Presentación principal](#PresentacionInciManager)
-  	2.  [Catálogo de elementos](#CatalogoInciManager)
-  	3.  [Diagrama contextual](#DiagramaInciManager)
-  	4.  [Justificación de las decisiones](#JustificacionInciManager)
-10.  Bibliografía
+    4.  [InciManager](#VistaInciManager)
+        1.  [Presentación principal](#PresentacionInciManager)
+        2.  [Catálogo de elementos](#CatalogoInciManager)
+        3.  [Diagrama contextual](#DiagramaInciManager)
+        4.  [Justificación de las decisiones](#JustificacionInciManager)
+10.  [Bibliografía](#Bibliografia)
 
 ----------
 
@@ -466,14 +466,20 @@ A continuación se muestra una tabla con la lista de escenarios identificados.
 | 4 | Desarrollador | Se añade un nuevo formato de salida | Desarrollo | Agents y DBManagement | Se incluye el nuevo formato con cambios mínimos en el código | Menos de un día de trabajo | **AT004** |
 | 5 | Desarrollador | Se introduce la opción de cambio de información de los agentes| Desarrollo | Agents y DBManagement | La información se cambia adecuadamente o se genera el error identificando el problema | Menos de un día de trabajo | **AT005** |
 | 6 | Desarrollador | Se añade un nuevo formato a los web-services | Desarrollo | Agents | Se implementa el nuevo formato | Menos de dos días de trabajo | **AT006** |
-| 7 | Administrador del Sistema | Cargar una hoja excel en el sistema (DB) | Tiempo de ejecución | Parser, DBUpdate and ReportWriter | Se carga una Excel sin errores en un tiempo razonable | &lt; 1 segundo por cada 10 ciudadanos | **AT007** |
-| 8 | Desarrollador | Cargar un sistema en el sistema (DB) | Desarrollo/Tiempo de ejecución | Parser, DBUpdate and ReportWriter (Optional) | La carga debe hacerse de manera segura | No es posible acceder a los datos personales de los usuarios salvo el administrador del sistema, que tampoco puede acceder a las contraseñas. | **AT008** |
+| 7 | Administrador del Sistema | Cargar una hoja excel en el sistema (DB) | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | Se carga una Excel sin errores en un tiempo razonable | &lt; 1 segundo por cada 10 ciudadanos | **AT007** |
+| 8 | Desarrollador | Cargar un sistema en el sistema (DB) | Desarrollo/Tiempo de ejecución | Parser, DBUpdate y ReportWriter (Opcional) | La carga debe hacerse de manera segura | No es posible acceder a los datos personales de los usuarios salvo el administrador del sistema, que tampoco puede acceder a las contraseñas. | **AT008** |
 | 9 | Agentes| Accede a la aplicación | Tiempo de ejecución | Agents | Cada agente puede acceder a sus datos, pero no a los datos de otros agentes| El acceso a los datos se permite solamente cuando la información de usuario/contraseña/tipo son correctas. | **AT009** |
 | 10 | Administrador del Sistema | Carga un fichero Excel en la base de datos | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | El proceso de carga se realiza de una forma fiable y es posible chequear que los datos han sido cargados adecuadamente. | No hay errores en la base de datos ni registros duplicados. Ningún agente tiene menos información que la requerida. | **AT010** |
 | 11 | Administrador del Sistema | Carga un fichero Excel en la base de datos | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | El proceso de carga se comporta de una forma habitual y las opciones son fáciles de comprender | El sistema muestra ayuda si el usuario la solicita. Los mensajes de error y otra información son comprensibles por personal técnico | **AT011** |
-| 12 | Sistema de Participación Ciudadana | Accede al servicio Web | Tiempo de ejecución | Agents | El sistema de Participación Ciudadana solicita información sobre un usuario pasando una combinación de usuario, contraseña y tipo | Se envía respuesta 200 OK si la combinación aparece en el sistema o error en caso contrario | **AT012** |
+| 12 | Sistema de Incidencias | Accede al servicio Web | Tiempo de ejecución | Agents | El sistema de incidencias solicita información sobre un usuario pasando una combinación de usuario, contraseña y tipo | Se envía respuesta 200 OK si la combinación aparece en el sistema o error en caso contrario | **AT012** |
 | 13 | Desarrollador | Implementa el sistema | Desarrollo | Agents, Loader | Los desarrolladores pueden implementar el sistema | El sistema puede implementarse en 2 semanas | **AT013** |
 | 14 | Administrador del Sistema | Despliega el sistema | Despliegue | Loader, Agents | El sistema es desplegado en un entorno de producción | El sistema puede desplegarse en menos de una hora | **AT014** |
+| 15 | Agentes | Envío de incidencia | Tiempo de ejecución | Agents, InciManager e InciDashboard | Se envía una incidencia con combinación nombre de usuario/password correcta | Se procesa la incidencia y se envia correctamente a Apache Kafka para su posterior análisis por parte del InciDashboard |  **AT015** |
+| 16 | Agentes | Acceso a incidencias | Tiempo de ejecución | Agents, InciManager | Un agente accede a sus incidencias enviadas con combinación de nombre de usuario y clave | Se envía respuesta 200 OK si la combinación aparece en el sistema o error en caso contrario | **AT016** |
+| 17 | Agentes | Acceso a incidencias  | Tiempo de ejecución | Agents, InciManager | Un agente accede a sus incidencias enviadas con combinación de nombre de usuario y clave |  Sólo se muestran las incidencias enviadas por el agente que accedió a ellas | **AT017** |
+| 18 | Agentes | Seguimiento de incidencias | Tiempo de ejecución | Agents, InciManager | Un agente que haya accedido corectamente al sistema hace un seguimiento de sus incidencias | Sólo se permite hacer un seguimiento de las incidencias enviadas por el agente que accedió a ellas | **AT018** |
+| 19 | Sistema de incidencias | Se añade un chat-bot para rellenar incidencias | Desarrollo | InciManager | La modificación es introducida adecuadamente | Menos de dos días de trabajo | **AT019** |
+| 20 | Sistema de incidencias | Se añade un sistema de notificaciones a operarios con incidencia asignada | Desarrollo | InciManager | La modificación es introducida adecuadamente | Menos de dos días de trabajo | **AT020** |
 
 > Tabla 6. Lista de escenarios de calidad
 
