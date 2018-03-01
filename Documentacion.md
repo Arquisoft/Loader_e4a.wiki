@@ -188,7 +188,7 @@ agente podrá tener acceso a todas las incidencias que ha enviado y realizar un 
 
 Por ultimo se podrán realizar alguna ampliaciones a esto módulo, como:
 
-* Crear una interfaz conversacional mediante un chat-bot qeu preguntara informacion sobre la incidencia al usuario.
+* Crear una interfaz conversacional mediante un chat-bot que preguntará información sobre la incidencia al usuario.
 * Desarrollar un sistema de notificaciones de incidencias para los operarios.
 
 <a name="Metodologia"></a>
@@ -286,8 +286,8 @@ Entre sus objetivos están:
 Son los usuarios que van a interaccionar con el cuadro de mandos.
 Entre sus objetivos están:
 
-* Tomar las decisiones cuando haya algun valor de una propiedad peligroso
-* Cambiar el estado de las incidencias según se vayan procesando
+* Tomar las decisiones adecuadas cuando haya algun valor de una propiedad peligroso.
+* Cambiar el estado de las incidencias según se vayan procesando.
 
 <a name="Gestores"></a>
 ### Gestores del sistema
@@ -296,7 +296,7 @@ Son los que configuran el comportamiento del sistema de forma intereactiva.
 Entre sus objetivos están:
 
 * Asignar el tipo de incidendias a cada grupo de operarios.
-* Configurar los permisos de los diferentes operarios para asignar o gestionar incidendias.
+* Configurar los permisos de los diferentes operarios para asignar o gestionar incidencias.
 
 <a name="Calidad"></a>
 ## Atributos de calidad
@@ -308,32 +308,32 @@ Para el sistema se han identificado los siguientes atributos de calidad:
   * Disponibilidad del sistema para recibir incidencias 24x7.
 * Modificabilidad
   * Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de agentes para ficheros con nuevos campos o incluso otro tipo de ficheros.
-  * Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log
-  * Facilidad para modificar partes de la aplicación: otros formatos de salida para las cartas personales
+  * Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log.
+  * Facilidad para modificar partes de la aplicación: otros formatos de salida para las cartas personales.
   * Facilidad de cambio de diversas partes de la aplicación: Permitir el cambio de contraseña, permitir el cambio de email, nombre y localización.
-  * Facilidad para modificar partes de la aplicación: otros formatos, mediante negociación de contenido
+  * Facilidad para modificar partes de la aplicación: otros formatos, mediante negociación de contenido.
 * Rendimiento
-  * El rendimiento del proceso de carga de los ficheros es razonable
-  * La consulta de información de un usuario por el servicio web debe ser rápida
+  * El rendimiento del proceso de carga de los ficheros es razonable.
+  * La consulta de información de un usuario por el servicio web debe ser rápida.
 * Seguridad
   * Garantizar la confidencialidad de los datos.
   * Cada agente verá solo sus incidencias.
   * Cada agente podrá seguir sus incidencias.
 * Testabilidad
-  * Debe ser posible chequear automáticamente que los datos del fichero se cargan adecuadamente
-  * Debe ser posible chequear que el servicio Web se comporta de forma adecuada
+  * Debe ser posible chequear automáticamente que los datos del fichero se cargan adecuadamente.
+  * Debe ser posible chequear que el servicio Web se comporta de forma adecuada.
 * Usabilidad
   * El sistema de carga de datos debe poder ser usado por usuarios administradores de sistema familiarizados con herramientas tipo Unix.
-  * (OPCIONAL) Habrá un chat-bot que ayude a las personas o entidades a rellenar la incidencia
-  * (OPCIONAL) Sistema de notificaciones de incidendias que las enviará a los operarios que se asignen
+  * (OPCIONAL) Habrá un chat-bot que ayude a las personas o entidades a rellenar la incidencia.
+  * (OPCIONAL) Sistema de notificaciones de incidendias que las enviará a los operarios que se asignen.
 * Interoperabilidad
   * El presente sistema será usado por el Sistema de Gestión de Usuarios, el cual delegará en el sistema actual la gestión de agentes. El subsistema Loader deberá ser utilizado por un proceso automático para consultar el estado de los usuarios que quieran publicar incidencias.
 * Simplicidad
-  * Los dos sub-sistemas deberán ser simples y fáciles de desarrollar
+  * Los cuatro sub-sistemas deberán ser simples y fáciles de desarrollar.
 * Desplegabilidad
   * El sistema debe ser fácilmente desplegable, especialmente en un servidor en la nube.
 * Confiabilidad
-  * El usuario y la clave tienen que ser correctos para que la incidencia sea valida
+  * El usuario y la clave tienen que ser correctos para que la incidencia sea valida.
 
 
 <a name="ListaCalidad"></a>
@@ -429,7 +429,7 @@ La aplicación está partida en cuatro procesos:
 
 * [Loader](#Loader): Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
 * [Agents](#Agents): Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
-* [InciManager](#InciManager): Este módulo tranmitará las incidencias enviadas por los agentes y ademas comprobara que estos están dados de alta en el sistema y tienen permisos para el envio de las incidencias.
+* [InciManager](#InciManager): Este módulo tramitará las incidencias enviadas por los agentes y ademas comprobará que estos están dados de alta en el sistema así como que tengan permisos para el envio de las incidencias.
 
 Los cuatro se integran usando el sistema arquitectónico de datos compartidos.
 En el diagrama de contexto de la Figura 1, se muestran las principales interfaces de cada sistema. El subsistema DataBase es común a los modulos Loader y Agents, por tanto, hay que acordar la tecnología, el modelo de base de datos y el modo de acceso, por otra parte el modulo InciDashboard se comunicara con el modulo InciManager y esta a su vez se comunicará con Agents.
@@ -521,7 +521,7 @@ En este caso como los dos subsistemas no interaccionan más que a través de la 
 | DataBase | Este módulo encapsula los accesos a la base de datos. |
 
 ####	Relaciones
-Los datos de los ciudadanos se introducen en el sistema a través de la interface ReadList del módulo CitizensLoader. Para cada usuario, se crea una clave y se emite un email con todos los datos del usuario.
+Los datos de los ciudadanos se introducen en el sistema a través de la interface ReadList del módulo Loader. Para cada usuario, se crea una clave y se emite un email con todos los datos del usuario.
 
 Posteriormente se envían a la base de datos a través de la interfaz UpdateDB del módulo DataBase.
 El módulo Agents permite al usuario entrar en sesión a través del servicio web GetAgent para comprobar sus datos. Para ello, Agents pide los datos al módulo DataBase a través de la interfaz GetAgent.
@@ -806,12 +806,12 @@ El componente InciProcessor, que como se ha comentado anteriormente, se encarga 
 ##### Agents
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| CheckAgent | Interface |  | Se encarga de validar que el agente tenga los permisos adecuados para enviar la incidencia. |
+| CheckAgent | Interface | Llamada a métodos  | Se encarga de validar que el agente tenga los permisos adecuados para enviar la incidencia. |
 
 ##### KafkaAdapter
 | Interface | Tipo | Tecnología | Propiedades |
 |--|--|--|--|
-| ProcessIncidence | Interface | | Notifica al sistema la incidencia.|
+| ProcessIncidence | Interface | Llamada a métodos  | Notifica al sistema la incidencia.|
 
 #### Comportamiento
 
