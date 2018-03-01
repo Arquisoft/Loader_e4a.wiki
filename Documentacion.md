@@ -859,3 +859,17 @@ Adaptará la información de la incidencia recibida para enviarla al sistema uti
 ### Diagrama contextual
 
 Consultar el contexto [aquí](#Contexto)
+
+<a name="JustificacionInciManager"></a>
+### Justificación de decisiones
+
+Las decisiones que han llevado a este diseño son:
+
+| Escenario | Atributos de calidad | Justificación |
+|--|--|--|
+| 15 | AT015 |  |
+| 16 | AT016 |  |
+| 17 | AT017 |  |
+| 18 | AT018 |  |
+| 19 | AT019 |  |
+| 20 | AT020 |  |
