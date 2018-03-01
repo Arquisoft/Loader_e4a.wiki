@@ -341,26 +341,26 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 
 | Codigo | Descripción | Tipo de atributo | Módulo afectado |
 |--|--|--|--|
-| AT001 | Disponibilidad del sistema para consultar datos 24x7 | Disponibilidad | Agents |
-| AT002 | Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de ciudadanos. | Modificabilidad | Loader |
-| AT003 | Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log | Modificabilidad | Loader |
-| AT004 | Facilidad para modificar partes de la aplicación: Añadir otros formatos de salida o de entrada | Modificabilidad | Loader |
-| AT005 | Facilidad de cambio de diversas partes de la aplicación: Permitir el cambio de contraseña, y como opcional, permitir el cambio de email, nombre y localización. Permitir cambiar los campos JSON de entrada/salida | Modificabilidad | Agents |
-| AT006 | Facilidad para cambiar partes de la aplicación: procesar y devolver información en otros formatos mediante negociación de contenido. | Modificabilidad | Agents |
-| AT007 | El rendimiento del proceso de carga de datos de los ficheros es razonable (no demasiado lento, pero tampoco crítico) | Rendimiento | Loader |
-| AT008 | El sistema debe garantizar la confidencialidad de los datos de los usuarios | Seguridad | Loader y Agents |
-| AT009 | Debe ser posible chequear que el servicio web se comporta adecuadamente | Testabilidad | Agents |
-| AT010 | Debe ser posible chequear el comportamiento del sistema de carga de datos  | Testabilidad | Loader |
-| AT011 | El sistema debe poder ser usado por administradores de sistemas familiarizados con herramientas tipo Unix | Usabilidad | Loader |
-| AT012 | El servicio Web debe poder ser utilizado por procesos automáticos que consulten el estado de un usuario | Interoperabilidad | Agents |
-| AT013 | El sistema debe ser sencillo y fácil de implementar | Simplicidad | Loader y Agents |
-| AT014 | El sistema debe ser fácilmente desplegable | Desplegabilidad | Loader y Agents |
-| AT015 | Disponibilidad del sistema para recibir incidencias 24x7 | Disponibilidad | InciManager |
-| AT016 | Usuario y clave correcto para validar incidencia | Confiabilidad | InciManager e InciDashboard |
-| AT017 | Cada agente verá solo sus incidencias | Seguridad | InciManager |
-| AT018 | Cada agente solo seguirá sus incidencias | Seguridad | InciManager |
-| AT019 | Chat-bot para rellenar incidencias | Usabilidad | InciManager |
-| AT020 | Sistema de notificaciones a operarios con incidencia asignada | Usabilidad | InciManager e InciDashboard |
+| [AT001](#AT001) <a name="AT001"></a> | Disponibilidad del sistema para consultar datos 24x7 | Disponibilidad | Agents |
+| [AT002](#AT002) <a name="AT002"></a>| Facilidad de cambio de diversas partes de la aplicación: Cambiar el parser de entrada de listas de ciudadanos. | Modificabilidad | Loader |
+| [AT003](#AT003) <a name="AT003"></a>| Facilidad de cambio de diversas partes de la aplicación: Añadir nueva información al fichero de log | Modificabilidad | Loader |
+| [AT004](#AT004) <a name="AT004"></a>| Facilidad para modificar partes de la aplicación: Añadir otros formatos de salida o de entrada | Modificabilidad | Loader |
+| [AT005](#AT005) <a name="AT005"></a>| Facilidad de cambio de diversas partes de la aplicación: Permitir el cambio de contraseña, y como opcional, permitir el cambio de email, nombre y localización. Permitir cambiar los campos JSON de entrada/salida | Modificabilidad | Agents |
+| [AT006](#AT006) <a name="AT006"></a>| Facilidad para cambiar partes de la aplicación: procesar y devolver información en otros formatos mediante negociación de contenido. | Modificabilidad | Agents |
+| [AT007](#AT007) <a name="AT007"></a>| El rendimiento del proceso de carga de datos de los ficheros es razonable (no demasiado lento, pero tampoco crítico) | Rendimiento | Loader |
+| [AT008](#AT008) <a name="AT008"></a>| El sistema debe garantizar la confidencialidad de los datos de los usuarios | Seguridad | Loader y Agents |
+| [AT009](#AT009) <a name="AT009"></a>| Debe ser posible chequear que el servicio web se comporta adecuadamente | Testabilidad | Agents |
+| [AT010](#AT010) <a name="AT010"></a>| Debe ser posible chequear el comportamiento del sistema de carga de datos  | Testabilidad | Loader |
+| [AT011](#AT011) <a name="AT011"></a>| El sistema debe poder ser usado por administradores de sistemas familiarizados con herramientas tipo Unix | Usabilidad | Loader |
+| [AT012](#AT012) <a name="AT012"></a>| El servicio Web debe poder ser utilizado por procesos automáticos que consulten el estado de un usuario | Interoperabilidad | Agents |
+| [AT013](#AT013) <a name="AT013"></a>| El sistema debe ser sencillo y fácil de implementar | Simplicidad | Loader y Agents |
+| [AT014](#AT014) <a name="AT014"></a>| El sistema debe ser fácilmente desplegable | Desplegabilidad | Loader y Agents |
+| [AT015](#AT015) <a name="AT015"></a>| Disponibilidad del sistema para recibir incidencias 24x7 | Disponibilidad | InciManager |
+| [AT016](#AT016) <a name="AT016"></a>| Usuario y clave correcto para validar incidencia | Confiabilidad | InciManager e InciDashboard |
+| [AT017](#AT017) <a name="AT017"></a>| Cada agente verá solo sus incidencias | Seguridad | InciManager |
+| [AT018](#AT018) <a name="AT018"></a>| Cada agente solo seguirá sus incidencias | Seguridad | InciManager |
+| [AT019](#AT019) <a name="AT019"></a>| Chat-bot para rellenar incidencias | Usabilidad | InciManager |
+| [AT020](#AT020) <a name="AT020"></a>| Sistema de notificaciones a operarios con incidencia asignada | Usabilidad | InciManager e InciDashboard |
 
 
 <a name="CalidadInteresados"></a>
@@ -370,26 +370,26 @@ Los diferentes atributos de calidad son de interés para alguno de los stakehold
 
 | Atributos vs Interesados| ST-01 | ST-02 | ST-03 | ST-04 | ST-05 | ST-06 | ST-07 |
 |--|--|--|--|--|--|--|--|
-| AT001 | X |  | X | X | X |  |  |
-| AT002 | X | X |  |  | X |  |  |
-| AT003 | X | X |  |  | X |  |  |
-| AT004 | X | X |  |  | X |  |  |
-| AT005 | X |  | X |  | X |  |  |
-| AT006 | X |  | X | X | X |  |  |
-| AT007 | X | X |  |  | X |  |  |
-| AT008 | X | X |  |  | X |  |  |
-| AT009 | X | X |  |  | X |  |  |
-| AT010 | X |  | X | X | X |  |  |
-| AT011 | X | X |  |  | X |  |  |
-| AT012 | X |  |  | X | X |  |  |
-| AT013 | X |  |  | X | X |  |  |
-| AT014 | X | X |  |  | X |  |  |
-| AT015 | X |  | X | X | X |  |  |
-| AT016 | X |  |  | X | X | X | X |
-| AT017 | X |  | X |  | X |  |  |
-| AT018 | X |  | X |  | X |  |  |
-| AT019 | X |  | X |  | X |  |  |
-| AT020 | X |  | X |  | X | X |  |  |
+| [AT001](#AT001) | X |  | X | X | X |  |  |
+| [AT002](#AT002) | X | X |  |  | X |  |  |
+| [AT003](#AT003) | X | X |  |  | X |  |  |
+| [AT004](#AT004) | X | X |  |  | X |  |  |
+| [AT005](#AT005) | X |  | X |  | X |  |  |
+| [AT006](#AT006) | X |  | X | X | X |  |  |
+| [AT007](#AT007) | X | X |  |  | X |  |  |
+| [AT008](#AT008) | X | X |  |  | X |  |  |
+| [AT009](#AT009) | X | X |  |  | X |  |  |
+| [AT010](#AT010) | X |  | X | X | X |  |  |
+| [AT011](#AT011) | X | X |  |  | X |  |  |
+| [AT012](#AT012) | X |  |  | X | X |  |  |
+| [AT013](#AT013) | X |  |  | X | X |  |  |
+| [AT014](#AT014) | X | X |  |  | X |  |  |
+| [AT015](#AT015) | X |  | X | X | X |  |  |
+| [AT016](#AT016) | X |  |  | X | X | X | X |
+| [AT017](#AT017) | X |  | X |  | X |  |  |
+| [AT018](#AT018) | X |  | X |  | X |  |  |
+| [AT019](#AT019) | X |  | X |  | X |  |  |
+| [AT020](#AT020) | X |  | X |  | X | X |  |  |
 
 <a name="Restricciones"></a>
 ## Restricciones
@@ -460,26 +460,26 @@ A continuación se muestra una tabla con la lista de escenarios identificados.
 
 | Escenario Nº |  Fuente de estímulo | Estímulo |  Entorno | Artefacto | Respuesta | Medición de la respuesta | Atributo de calidad afectado |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Sistema de incidencias | Realiza una petición de información sobre sus datos | Tiempo de ejecución | Agents| El sistema recibe la respuesta adecuada | La información es recibida en menos de 15 seg. A cualquier hora del día. | **AT001** |
-| 2 | Desarrollador | Se introduce un nuevo Parser | Desarrollo | Parser | La modificación es introducida adecuadamente | El sistema es compilado y pasa todas las pruebas | **AT002** |
-| 3 | Desarrollador | Se implementan nuevos registros para la generación de informes de error | Desarrollo | ReportWriter, DBUpdate y Parser | La opción es implementada con cambios mínimos que solamente afectan al módulo de generación de informes | Menos de un día de trabajo | **AT003** |
-| 4 | Desarrollador | Se añade un nuevo formato de salida | Desarrollo | Agents y DBManagement | Se incluye el nuevo formato con cambios mínimos en el código | Menos de un día de trabajo | **AT004** |
-| 5 | Desarrollador | Se introduce la opción de cambio de información de los agentes| Desarrollo | Agents y DBManagement | La información se cambia adecuadamente o se genera el error identificando el problema | Menos de un día de trabajo | **AT005** |
-| 6 | Desarrollador | Se añade un nuevo formato a los web-services | Desarrollo | Agents | Se implementa el nuevo formato | Menos de dos días de trabajo | **AT006** |
-| 7 | Administrador del Sistema | Cargar una hoja excel en el sistema (DB) | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | Se carga una Excel sin errores en un tiempo razonable | &lt; 1 segundo por cada 10 ciudadanos | **AT007** |
-| 8 | Desarrollador | Cargar un sistema en el sistema (DB) | Desarrollo/Tiempo de ejecución | Parser, DBUpdate y ReportWriter (Opcional) | La carga debe hacerse de manera segura | No es posible acceder a los datos personales de los usuarios salvo el administrador del sistema, que tampoco puede acceder a las contraseñas. | **AT008** |
-| 9 | Agentes| Accede a la aplicación | Tiempo de ejecución | Agents | Cada agente puede acceder a sus datos, pero no a los datos de otros agentes| El acceso a los datos se permite solamente cuando la información de usuario/contraseña/tipo son correctas. | **AT009** |
-| 10 | Administrador del Sistema | Carga un fichero Excel en la base de datos | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | El proceso de carga se realiza de una forma fiable y es posible chequear que los datos han sido cargados adecuadamente. | No hay errores en la base de datos ni registros duplicados. Ningún agente tiene menos información que la requerida. | **AT010** |
-| 11 | Administrador del Sistema | Carga un fichero Excel en la base de datos | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | El proceso de carga se comporta de una forma habitual y las opciones son fáciles de comprender | El sistema muestra ayuda si el usuario la solicita. Los mensajes de error y otra información son comprensibles por personal técnico | **AT011** |
-| 12 | Sistema de Incidencias | Accede al servicio Web | Tiempo de ejecución | Agents | El sistema de incidencias solicita información sobre un usuario pasando una combinación de usuario, contraseña y tipo | Se envía respuesta 200 OK si la combinación aparece en el sistema o error en caso contrario | **AT012** |
-| 13 | Desarrollador | Implementa el sistema | Desarrollo | Agents, Loader | Los desarrolladores pueden implementar el sistema | El sistema puede implementarse en 2 semanas | **AT013** |
-| 14 | Administrador del Sistema | Despliega el sistema | Despliegue | Loader, Agents | El sistema es desplegado en un entorno de producción | El sistema puede desplegarse en menos de una hora | **AT014** |
-| 15 | Agentes | Envío de incidencia | Tiempo de ejecución | Agents, InciManager e InciDashboard | Se envía una incidencia con combinación nombre de usuario/password correcta | Se procesa la incidencia y se envia correctamente a Apache Kafka para su posterior análisis por parte del InciDashboard |  **AT015** |
-| 16 | Agentes | Acceso a incidencias | Tiempo de ejecución | Agents, InciManager | Un agente accede a sus incidencias enviadas con combinación de nombre de usuario y clave | Se envía respuesta 200 OK si la combinación aparece en el sistema o error en caso contrario | **AT016** |
-| 17 | Agentes | Acceso a incidencias  | Tiempo de ejecución | Agents, InciManager | Un agente accede a sus incidencias enviadas con combinación de nombre de usuario y clave |  Sólo se muestran las incidencias enviadas por el agente que accedió a ellas | **AT017** |
-| 18 | Agentes | Seguimiento de incidencias | Tiempo de ejecución | Agents, InciManager | Un agente que haya accedido corectamente al sistema hace un seguimiento de sus incidencias | Sólo se permite hacer un seguimiento de las incidencias enviadas por el agente que accedió a ellas | **AT018** |
-| 19 | Sistema de incidencias | Se añade un chat-bot para rellenar incidencias | Desarrollo | InciManager | La modificación es introducida adecuadamente | Menos de dos días de trabajo | **AT019** |
-| 20 | Sistema de incidencias | Se añade un sistema de notificaciones a operarios con incidencia asignada | Desarrollo | InciManager | La modificación es introducida adecuadamente | Menos de dos días de trabajo | **AT020** |
+| [1](#E1) <a name="E1"></a> | Sistema de incidencias | Realiza una petición de información sobre sus datos | Tiempo de ejecución | Agents| El sistema recibe la respuesta adecuada | La información es recibida en menos de 15 seg. A cualquier hora del día. | **[AT001](#AT001)** |
+| [2](#E2) <a name="E2"></a> | Desarrollador | Se introduce un nuevo Parser | Desarrollo | Parser | La modificación es introducida adecuadamente | El sistema es compilado y pasa todas las pruebas | **[AT002](#AT002)** |
+| [3](#E3) <a name="E3"></a> | Desarrollador | Se implementan nuevos registros para la generación de informes de error | Desarrollo | ReportWriter, DBUpdate y Parser | La opción es implementada con cambios mínimos que solamente afectan al módulo de generación de informes | Menos de un día de trabajo | **[AT003](#AT003)** |
+| [4](#E4) <a name="E4"></a> | Desarrollador | Se añade un nuevo formato de salida | Desarrollo | Agents y DBManagement | Se incluye el nuevo formato con cambios mínimos en el código | Menos de un día de trabajo | **[AT004](#AT004)** |
+| [5](#E5) <a name="E5"></a> | Desarrollador | Se introduce la opción de cambio de información de los agentes| Desarrollo | Agents y DBManagement | La información se cambia adecuadamente o se genera el error identificando el problema | Menos de un día de trabajo | **[AT005](#AT005)** |
+| [6](#E6) <a name="E6"></a> | Desarrollador | Se añade un nuevo formato a los web-services | Desarrollo | Agents | Se implementa el nuevo formato | Menos de dos días de trabajo | **[AT006](#AT006)** |
+| [7](#E7) <a name="E7"></a> | Administrador del Sistema | Cargar una hoja excel en el sistema (DB) | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | Se carga una Excel sin errores en un tiempo razonable | &lt; 1 segundo por cada 10 ciudadanos | **[AT007](#AT007)** |
+| [8](#E8) <a name="E8"></a> | Desarrollador | Cargar un sistema en el sistema (DB) | Desarrollo/Tiempo de ejecución | Parser, DBUpdate y ReportWriter (Opcional) | La carga debe hacerse de manera segura | No es posible acceder a los datos personales de los usuarios salvo el administrador del sistema, que tampoco puede acceder a las contraseñas. | **[AT008](#AT008)** |
+| [9](#E9) <a name="E9"></a> | Agentes| Accede a la aplicación | Tiempo de ejecución | Agents | Cada agente puede acceder a sus datos, pero no a los datos de otros agentes| El acceso a los datos se permite solamente cuando la información de usuario/contraseña/tipo son correctas. | **[AT009](#AT009)** |
+| [10](#E10) <a name="E10"></a> | Administrador del Sistema | Carga un fichero Excel en la base de datos | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | El proceso de carga se realiza de una forma fiable y es posible chequear que los datos han sido cargados adecuadamente. | No hay errores en la base de datos ni registros duplicados. Ningún agente tiene menos información que la requerida. | **[AT010](#AT010)** |
+| [11](#E11) <a name="E11"></a> | Administrador del Sistema | Carga un fichero Excel en la base de datos | Tiempo de ejecución | Parser, DBUpdate y ReportWriter | El proceso de carga se comporta de una forma habitual y las opciones son fáciles de comprender | El sistema muestra ayuda si el usuario la solicita. Los mensajes de error y otra información son comprensibles por personal técnico | **[AT011](#AT011)** |
+| [12](#E12) <a name="E12"></a> | Sistema de Incidencias | Accede al servicio Web | Tiempo de ejecución | Agents | El sistema de incidencias solicita información sobre un usuario pasando una combinación de usuario, contraseña y tipo | Se envía respuesta 200 OK si la combinación aparece en el sistema o error en caso contrario | **[AT012](#AT012)** |
+| [13](#E13) <a name="E13"></a> | Desarrollador | Implementa el sistema | Desarrollo | Agents, Loader | Los desarrolladores pueden implementar el sistema | El sistema puede implementarse en 2 semanas | **[AT013](#AT013)** |
+| [14](#E14) <a name="E14"></a> | Administrador del Sistema | Despliega el sistema | Despliegue | Loader, Agents | El sistema es desplegado en un entorno de producción | El sistema puede desplegarse en menos de una hora | **[AT014](#AT014)** |
+| [15](#E15) <a name="E15"></a> | Agentes | Envío de incidencia | Tiempo de ejecución | Agents, InciManager e InciDashboard | Se envía una incidencia con combinación nombre de usuario/password correcta | Se procesa la incidencia y se envia correctamente a Apache Kafka para su posterior análisis por parte del InciDashboard |  **[AT015](#AT015)** |
+| [16](#E16) <a name="E16"></a> | Agentes | Acceso a incidencias | Tiempo de ejecución | Agents, InciManager | Un agente accede a sus incidencias enviadas con combinación de nombre de usuario y clave | Se envía respuesta 200 OK si la combinación aparece en el sistema o error en caso contrario | **[AT016](#AT016)** |
+| [17](#E17) <a name="E17"></a> | Agentes | Acceso a incidencias  | Tiempo de ejecución | Agents, InciManager | Un agente accede a sus incidencias enviadas con combinación de nombre de usuario y clave |  Sólo se muestran las incidencias enviadas por el agente que accedió a ellas | **[AT017](#AT017)** |
+| [18](#E18) <a name="E18"></a> | Agentes | Seguimiento de incidencias | Tiempo de ejecución | Agents, InciManager | Un agente que haya accedido corectamente al sistema hace un seguimiento de sus incidencias | Sólo se permite hacer un seguimiento de las incidencias enviadas por el agente que accedió a ellas | **[AT018](#AT018)** |
+| [19](#E19) <a name="E19"></a> | Sistema de incidencias | Se añade un chat-bot para rellenar incidencias | Desarrollo | InciManager | La modificación es introducida adecuadamente | Menos de dos días de trabajo | **[AT019](#AT019)** |
+| [20](#E20) <a name="E20"></a> | Sistema de incidencias | Se añade un sistema de notificaciones a operarios con incidencia asignada | Desarrollo | InciManager | La modificación es introducida adecuadamente | Menos de dos días de trabajo | **[AT020](#AT020)** |
 
 > Tabla 6. Lista de escenarios de calidad
 
@@ -490,9 +490,9 @@ En los próximos párrafos se describirán algunas de las vistas identificadas y
 
 | Vista | Stakeholders | Atributos de calidad | Escenarios |
 | --- | --- | --- | --- |
-| Context | ST-01, ST-02, ST-03, ST-04, ST-05 | AT011, AT013 | 11, 13 |
-| Loader | ST-01, ST-02, ST-04, ST-05 | AT002, AT003, AT004, AT007, AT008 y AT010, AT011, AT013 | 2, 3, 4, 7, 8, 10, 11, 13 |
-| Agents | ST-01, ST-03, ST-04, ST-05 | AT001, AT005, AT006, AT008, AT009, AT012, AT013 | 1, 5, 6, 8, 9, 12, 13 |
+| Context | ST-01, ST-02, ST-03, ST-04, ST-05 | [AT011](#AT011), [AT013](#AT013) | [11](#E11), [13](#E13) |
+| Loader | ST-01, ST-02, ST-04, ST-05 | [AT002](#AT002), [AT003](#AT003), [AT004](#AT004), [AT007](#AT007), [AT008](#AT008) y [AT010](#AT010), [AT011](#AT011), [AT013](#AT013) | [2](#E2), [3](#E3), [4](#E4), [7](#E7), [8](#E8), [10](#E10), [11](#E11), [13](#E13) |
+| Agents | ST-01, ST-03, ST-04, ST-05 | [AT001](#AT001), [AT005](#AT005), [AT006](#AT006), [AT008](#AT008), [AT009](#AT009), [AT012](#AT012), [AT013](#AT013) | [1](#E1), [5](#E5), [6](#E6), [8](#E8), [9](#E9), [12](#E12), [13](#E13) |
 
 En los catálogos y en las vistas se han definido tanto los elementos obligatorios como opcionales (voluntarios). Es responsabilidad de cada equipo eliminar los que no vaya a implementar.
 
@@ -586,7 +586,7 @@ La vista de Citizen Reader muestra el primer nivel de descripción de los compon
 #### Elementos
 | Elemento | Propiedades |
 |--|--|
-| Parser | Lee los datos de entrada en Excel y los transforma en un contenedor de objetos que puede ser recorrido para su inserción en la base de datos. También crea el usuario/password del ciudadano y el email usado para la comunicación. Durante el diseño y la implementación hay que partir este componente en los subcomponentes necesarios para separar todos estos servicios y hacerlo de manera que se cumplan los atributos de calidad AT002, AT003, AT004 y AT007.|
+| Parser | Lee los datos de entrada en Excel y los transforma en un contenedor de objetos que puede ser recorrido para su inserción en la base de datos. También crea el usuario/password del ciudadano y el email usado para la comunicación. Durante el diseño y la implementación hay que partir este componente en los subcomponentes necesarios para separar todos estos servicios y hacerlo de manera que se cumplan los atributos de calidad [AT002](#AT002), [AT003](#AT003), [AT004](#AT004) y [AT007](#AT007).|
 | DBUpdate | Encapsula todas las operaciones de base de datos usando interfaces para permitir el acceso a la base de datos.  |
 | ReportWritter | Recibe cadenas de información con los datos del usuario que fue imposible de dar de alta y las razones de dicho fallo y escribe un registro en un fichero de texto secuencial, indicando toda la información necesaria para poder revisar visualmente los fallos. |
 
@@ -655,13 +655,13 @@ Ver el contexto [aquí](#Contexto)
 
 | Escenario | Atributos de calidad | Justificación |
 |--|--|--|
-| 2 | AT002 | El acceso al parser mediante un patrón Adapter garantiza un cambio rápido de parser sin tocar el código ya realizado en otras partes de la aplicación. |
-| 3 | AT003 | Prever una interfaz y un objeto que pueda estar vacío para el informe de errores (WriteReport) facilita la modificabilidad en caso de añadir nuevos tipos de registros posteriormente. |
-| 5 | AT005 | La utilización de una base de datos relacional ofrecerá un acceso eficiente a la información de los usuarios |
-| 6 | AT006 | Utilizar una base de datos con características de seguridad habilitadas podrá garantizar que los datos están aislados de accesos indebidos. El envío de la contraseña d manera individualizada evita que la información pueda ser leída por otros ciudadanos. |
-| 8 | AT008 | La utilización de una base de datos relacional con acceso mediante SQL puede permitir a los alumnos verificar que los datos han sido cargados adecuadamente |
-| 10 | AT010 | La utilización de una aplicación batch que pueda ser ejecutada manualmente o configurada para su ejecución automatizada es una práctica común entre los administradores de sistemas  |
-| 14 | AT014 | Una aplicación batch independiente puede ser ejecutada directamente sin ninguna necesidad especial para su despliegue |
+| [2](#E2) | [AT002](#AT002) | El acceso al parser mediante un patrón Adapter garantiza un cambio rápido de parser sin tocar el código ya realizado en otras partes de la aplicación. |
+| [3](#E3) | [AT003](#AT003) | Prever una interfaz y un objeto que pueda estar vacío para el informe de errores (WriteReport) facilita la modificabilidad en caso de añadir nuevos tipos de registros posteriormente. |
+| [5](#E5) | [AT005](#AT005) | La utilización de una base de datos relacional ofrecerá un acceso eficiente a la información de los usuarios |
+| [6](#E6) | [AT006](#AT006) | Utilizar una base de datos con características de seguridad habilitadas podrá garantizar que los datos están aislados de accesos indebidos. El envío de la contraseña d manera individualizada evita que la información pueda ser leída por otros ciudadanos. |
+| [8](#E8) | [AT008](#AT008) | La utilización de una base de datos relacional con acceso mediante SQL puede permitir a los alumnos verificar que los datos han sido cargados adecuadamente |
+| [10](#E10) | [AT010](#AT010) | La utilización de una aplicación batch que pueda ser ejecutada manualmente o configurada para su ejecución automatizada es una práctica común entre los administradores de sistemas  |
+| [14](#E14) | [AT014](#AT014) | Una aplicación batch independiente puede ser ejecutada directamente sin ninguna necesidad especial para su despliegue |
 
 <a name="VistaAgents"></a>
 ## Agents
@@ -762,14 +762,14 @@ Las decisiones que han llevado a este diseño son:
 
 | Escenario | Atributos de calidad | Justificación |
 |--|--|--|
-| 1 | AT001 | La utilización de un servicio web REST aprovecha de la tecnología HTTP y facilita el despliegue del sistema en infraestructuras de alta disponibilidad como pueden ser servidores Web, tanto locales como en la nube. |
-| 4 | AT004 | La encapsulación de las características del modelo que afectan a la base durante el desarrollo y la utilización de un framework basado en MVC facilitará el desarrollo de nuevas funcionalidades como las vistas basadas en HTML o el cambio de clave o nuevos servicios de los usuarios.  |
-| 6 | AT006 | La utilización del framework Spring Boot facilitará el desarrollo posterior de características comunes de la web como la negociación de contenido, dado que el framework ya contiene herramientas para su implementación.  |
-| 8 | AT008 | La restricción de acceso mediante usuario/contraseña/tipo se considera suficientemente segura para este proceso. Las claves deberían almacenarse encriptadas. |
-| 9 | AT009 | El desarrollo de un servicio web REST basado en formatos JSON facilitará la creación de pruebas. El framework Spring Boot contiene varias herramientas para pruebas unitarias y de integración.  |
-| 12 | AT012 | El uso de un servicio web REST permitirá el acceso automático al sistema a través de software cliente.  |
-| 13 | AT013 | El API del servicio web es simple y contiene la funcionalidad mínima necesaria. La utilización del framework Spring Boot# Documentación de GestUsers: Sistema de Gestión de Usuarios.
-| 14 | AT014 | La utilización del framework Spring Boot facilita el despliegue. Hay varios ejemplos que muestran cómo desplegar aplicaciones basadas en Spring Boot en servidores de producción.  |
+| [1](#E1) | [AT001](#AT001) | La utilización de un servicio web REST aprovecha de la tecnología HTTP y facilita el despliegue del sistema en infraestructuras de alta disponibilidad como pueden ser servidores Web, tanto locales como en la nube. |
+| [4](#E4) | [AT004](#AT004) | La encapsulación de las características del modelo que afectan a la base durante el desarrollo y la utilización de un framework basado en MVC facilitará el desarrollo de nuevas funcionalidades como las vistas basadas en HTML o el cambio de clave o nuevos servicios de los usuarios.  |
+| [6](#E6) | [AT006](#AT006) | La utilización del framework Spring Boot facilitará el desarrollo posterior de características comunes de la web como la negociación de contenido, dado que el framework ya contiene herramientas para su implementación.  |
+| [8](#E8) | [AT008](#AT008) | La restricción de acceso mediante usuario/contraseña/tipo se considera suficientemente segura para este proceso. Las claves deberían almacenarse encriptadas. |
+| [9](#E9) | [AT009](#AT009) | El desarrollo de un servicio web REST basado en formatos JSON facilitará la creación de pruebas. El framework Spring Boot contiene varias herramientas para pruebas unitarias y de integración.  |
+| [12](#E12) | [AT012](#AT012) | El uso de un servicio web REST permitirá el acceso automático al sistema a través de software cliente.  |
+| [13](#E13) | [AT013](#AT013) | El API del servicio web es simple y contiene la funcionalidad mínima necesaria. La utilización del framework Spring Boot# Documentación de GestUsers: Sistema de Gestión de Usuarios.
+| [14](#E14) | [AT014](#AT014) | La utilización del framework Spring Boot facilita el despliegue. Hay varios ejemplos que muestran cómo desplegar aplicaciones basadas en Spring Boot en servidores de producción.  |
 
 <a name="VistaInciManager"></a>
 ## InciManager
@@ -867,9 +867,9 @@ Las decisiones que han llevado a este diseño son:
 
 | Escenario | Atributos de calidad | Justificación |
 |--|--|--|
-| 15 | AT015 |  |
-| 16 | AT016 |  |
-| 17 | AT017 |  |
-| 18 | AT018 |  |
-| 19 | AT019 |  |
-| 20 | AT020 |  |
+| [15](#E15) | [AT015](#AT015) | El uso de una webapp ejecutándose en un servidor en funcionamiento continuo permite poder atender incidencias en cualquier momento. |
+| [16](#E16) | [AT016](#AT016) | Validar el acceso a la aplicación para poder validar una incidencia con usuario y clave protege a la aplicación ante incidencias falsas o de orígenes desconocidos. |
+| [17](#E17) | [AT017](#AT017) | Restringir las incidencias que puede ver un usuario a únicamente las suyas proporciona una seguridad con respecto a la privacidad de los usuarios así como favorece la usabilidad de la aplicación (a un usuario solo le interesan sus incidencias enviadas). |
+| [18](#E18) | [AT018](#AT018) | Restringir las incidencias que puede seguir un usuario favorece tanto a la privacidad del resto de usuarios como a la usabilidad de la aplicación, ya que un usuario solo está interesado en sus propias incidencias. |
+| [19](#E19) | [AT019](#AT019) | El uso de un Chat-bot ayuda al usuario a rellenar las incidencias de manera que facilite el uso de la aplicación. |
+| [20](#E20) | [AT020](#AT020) | Permitir notificar a los operarios por cada incidencia que se les asigne agiliza la organización y el tratamiento de estas. |
