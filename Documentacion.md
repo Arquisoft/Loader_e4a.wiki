@@ -503,7 +503,7 @@ La vista de sistema describe los dos subsistemas en interacción, así como sus 
 
 <a name="PresentacionPrincipal"></a>
 #### Presentación Principal
-Vease [Ambito del sitema y contexto](#SistemaContexto)
+Vease [Ambito del sitema y contexto](#AmbitoSistemaContexto)
 
 
 <a name="CatalogoElementos"></a>
