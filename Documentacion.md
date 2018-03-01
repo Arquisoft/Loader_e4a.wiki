@@ -503,9 +503,7 @@ La vista de sistema describe los dos subsistemas en interacción, así como sus 
 
 <a name="PresentacionPrincipal"></a>
 #### Presentación Principal
-
-
-En este caso como los dos subsistemas no interaccionan más que a través de la base de datos, se carece de una vista del sistema adecuada.
+Vease [Ambito del sitema y contexto](#SistemaContexto)
 
 
 <a name="CatalogoElementos"></a>
