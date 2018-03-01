@@ -548,6 +548,10 @@ Opcionalmente se puede implementar la interface ChangeInfo que permite al usuari
 | GetAgent | Interface | Invocación a Método | Devuelve los datos de un agente. |
 | UpdateDB | Interface | Invocación a Método | Inserta en la base de datos los datos de un agente, incluida su contraseña |
 | UpdateInfo | Interface | Invocación a Método | Actualiza la clave del usuario en la base de datos. |
+#### InciManager
+| Interfaz | Tipo | Tecnología | Propiedades |
+|--|--|--|--|
+| NotifyIncidence | Interface | Servicio Web | Permite notificar una incidencia |
 
 #### Comportamiento
 
