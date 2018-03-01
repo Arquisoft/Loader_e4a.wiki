@@ -499,7 +499,7 @@ En los catálogos y en las vistas se han definido tanto los elementos obligatori
 <a name="Contexto"></a>
 ### Contexto
 
-La vista de sistema describe los dos subsistemas en interacción, así como sus interfaces.
+La vista de sistema describe los cuatro subsistemas en interacción, así como sus interfaces.
 
 <a name="PresentacionPrincipal"></a>
 #### Presentación Principal
@@ -517,12 +517,16 @@ Vease [Ambito del sitema y contexto](#AmbitoSistemaContexto)
 | Loader | Se encarga de la introducción de las listas de agentes en el sistema. Lee un fichero con los datos de los agentes. Crea las claves. Añade los emails para los agentes dados de alta. |
 | Agents | Es el módulo usado por los agentes para comprobar que han sido dados de alta y opcionalmente para hacer el cambio de clave u otros datos. |
 | DataBase | Este módulo encapsula los accesos a la base de datos. |
+| InciManager | Este módulo se encarga de la recepción de incidencias así como de su validación |
+| InciDashboard | Este módulo se encarga de mostrar información acerca de las incidencias y permitir configurar la aplicación desde un servicio Web |
 
 ####	Relaciones
-Los datos de los ciudadanos se introducen en el sistema a través de la interface ReadList del módulo Loader. Para cada usuario, se crea una clave y se emite un email con todos los datos del usuario.
+Los datos de los agentes se introducen en el sistema a través de la interface ReadList del módulo Loader. Para cada agente, se crea una clave y se emite un email con todos los datos del agente.
 
 Posteriormente se envían a la base de datos a través de la interfaz UpdateDB del módulo DataBase.
 El módulo Agents permite al usuario entrar en sesión a través del servicio web GetAgent para comprobar sus datos. Para ello, Agents pide los datos al módulo DataBase a través de la interfaz GetAgent.
+
+Una vez que los agentes estén dados de alta en la aplicación y validados, podrán comenzar a enviar incidencias. Estas serán recibidas por el módulo InciManager, que las procesará y las verificará, usando para ello el módulo Agents. Una vez que las incidencias estén validadas, pasarán a enviarse al módulo InciDashboard, para su presentación y si fuese necesario su modificación.
 
 Opcionalmente se puede implementar la interface ChangeInfo que permite al usuario cambiar otros datos,además de la contraseña, para este fin, el módulo Agents solicita al módulo DataBase el cambio de clave a través de la clase UpdateInfo.
 
