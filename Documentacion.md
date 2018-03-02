@@ -420,7 +420,7 @@ Los diferentes atributos de calidad son de interés para alguno de los stakehold
 | [AT017](#AT017) | X |  | X |  | X |  |  |
 | [AT018](#AT018) | X |  | X |  | X |  |  |
 | [AT019](#AT019) | X |  | X |  | X |  |  |
-| [AT020](#AT020) | X |  | X |  | X | X |  |  
+| [AT020](#AT020) | X |  | X |  | X | X |  |
 | [AT021](#AT021) | X |  |   |  |  |  | X |
 | [AT022](#AT022) | X |  |   |  |  | X |  |
 | [AT023](#AT023) | X |  |   |  |  | X | X |
@@ -468,7 +468,7 @@ La aplicación está partida en cuatro procesos:
 * [Loader](#Loader): Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
 * [Agents](#Agents): Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
 * [InciManager](#InciManager): Este módulo tramitará las incidencias enviadas por los agentes y ademas comprobará que estos están dados de alta en el sistema así como que tengan permisos para el envio de las incidencias.
-* [InciManager](#InciManager): Este módulo tramitará las incidencias enviadas por los agentes y ademas comprobará que estos están dados de alta en el sistema así como que tengan permisos para el envio de las incidencias.
+* [InciDashboard](#InciDashboard): Este módulo se encarga de mostrar información acerca de las incidencias y permitir configurar la aplicación desde un servicio Web.
 
 Los cuatro se integran usando el sistema arquitectónico de datos compartidos.
 En el diagrama de contexto de la Figura 1, se muestran las principales interfaces de cada sistema. El subsistema DataBase es común a los modulos Loader y Agents, por tanto, hay que acordar la tecnología, el modelo de base de datos y el modo de acceso, por otra parte el modulo InciDashboard se comunicara con el modulo InciManager y esta a su vez se comunicará con Agents.
