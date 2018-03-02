@@ -43,6 +43,11 @@
         2.  [Catálogo de elementos](#CatalogoInciManager)
         3.  [Diagrama contextual](#DiagramaInciManager)
         4.  [Justificación de las decisiones](#JustificacionInciManager)
+    5.  [InciDashboard](#VistasInciDashboard)
+  		1.  [Presentación Principal](#InciDashboardPresentacion)
+  		2.  [Catálogo de elementos](#InciDashboardCatalogo)
+  		3.  [Diagrama contextual](#InciDashboardDiagrama)
+  		4.  [Justificación de las decisiones](#InciDashboardJustification)
 10.  [Bibliografía](#Bibliografia)
 
 ----------
@@ -60,6 +65,7 @@ El sistema se ha descompuesto de cuatro partes:
 * **[Loader](https://github.com/Arquisoft/Loader_e4a.git)**, Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
 * **[Agents](https://github.com/Arquisoft/Loader_e4a.git)**,  que consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
 * **InciManager** Se encargará de tramitar las incidencias que serán enviadas por los agentes. Este se comunicará con [Agents](https://github.com/Arquisoft/Loader_e4a.git) para comprobar que los agentes dados de alta en el sistema si tienen permisos para enviar incidencias.
+* **InciDashboard** Se comunica con el módulo Incidence Manager para recibir las incidencias del sistema con sus propiedades, y de esta manera poder visualizarlas, gestionarlas y asignarlas a operarios.* **InciDashboard** Se comunica con el módulo Incidence Manager para recibir las incidencias del sistema con sus propiedades, y de esta manera poder visualizarlas, gestionarlas y asignarlas a operarios.
 
 Los estudiantes deberán implementar el software descrito en este documento en dos equipos de 3-5 personas durante 3 semanas. Un equipo desarrollará el módulo Loader e InciManager y otro equipo desarrollará el módulo Agents y InciDashboard.
 
@@ -72,6 +78,7 @@ La gestión de usuarios se hará siguiendo un esquema de cuatro partes:
 * **Loader**: Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
 * **Agents**: Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
 * **InciManager**: Este módulo tranmitará las incidencias enviadas por los agentes y ademas comprobara que estos están dados de alta en el sistema y tienen permisos para el envio de las incidencias.
+* **InciDashboard**, Este módulo sirve para visualizar y gestionar las incidencias que ocurren en el sistema.
 
 <a name="Loader"></a>
 ### Loader
@@ -190,6 +197,25 @@ Por ultimo se podrán realizar alguna ampliaciones a esto módulo, como:
 
 * Crear una interfaz conversacional mediante un chat-bot que preguntará información sobre la incidencia al usuario.
 * Desarrollar un sistema de notificaciones de incidencias para los operarios.
+
+<a name="InciDashboard"></a>
+### InciDashboard
+
+El cuadro de mandos está pensado para que sea utilizado por el personal de gestión de incidencias, que podrá visualizar y gestionar las incidencias que ocurren en el sistema.
+
+Este módulo recibirá las incidencias suministradas por el módulo 3 (InciManager) a través de Apache Kafka.
+Ciertos agentes, como los sensores, estarán enviando continuamente incidencias, con los valores de ciertas propiedades. El cuadro de mandos se configurará indicando qué valores pueden permitirse en ciertas propiedades y cómo clasificar los valores de otras propiedades.
+
+En caso de que los valores de ciertas propiedades sean peligrosos, el sistema enviará un aviso a los operarios para que comprueben dichos valores.
+
+El sistema ofrecerá una monitorización continua de la evolución de los valores de las propiedades más representativas de los sensores, así como de las incidencias que estén siendo generadas por las personas o entidades. También se ofrecerá la posibilidad de visualizar las incidencias geolocalizadas en un mapa, así como los valores actuales, los estados y los históricos de algunas (por ejemplo, de la temperatura).
+
+El sistema ofrecerá información a los operarios sobre las incidencias que tienen asignadas y les permitirá controlar dichas incidencias, cambiando el estado de las mismas según se hayan procesado o no.
+
+Se podrán añadir las siguientes ampliaciones:
+
+* El sistema ofrecerá un módulo de administración que permitirá al personal administrativo configurar el comportamiento del sistema de forma interactiva. Por ejemplo, podrá utilizarse para establecer qué tipos de incidencias se asignan a qué grupos de operarios, así como configurar los permisos que los diferentes operarios tienen para asignar o gestionar incidencias.
+* El sistema podrá ofrecer diferentes visualizaciones gráficas o estadísticas de las incidencias.
 
 <a name="Metodologia"></a>
 ## Metodología usada
@@ -361,7 +387,12 @@ Para el sistema se han identificado los siguientes atributos de calidad:
 | [AT018](#AT018) <a name="AT018"></a>| Cada agente solo seguirá sus incidencias | Seguridad | InciManager |
 | [AT019](#AT019) <a name="AT019"></a>| Chat-bot para rellenar incidencias | Usabilidad | InciManager |
 | [AT020](#AT020) <a name="AT020"></a>| Sistema de notificaciones a operarios con incidencia asignada | Usabilidad | InciManager e InciDashboard |
-
+| [AT021](#AT021) <a name="AT021"></a>| Personal de gestión de incidencias podrá visualizar y gestionar las incidencias del sistema | Usabilidad | InciDashBoard |
+| [AT022](#AT022) <a name="AT022"></a>| Los operarios seran capaces  de controlar sus incidencias creadas, como cambiar su estado, según se hayan procesado o no | Usabilidad | InciDashBoard |
+| [AT023](#AT023) <a name="AT023"></a>| Si las incidencias tienen valores peligrosos, el sistema notificará a los operarios | Seguridad| InciDashBoard |
+| [AT024](#AT024) <a name="AT024"></a>| Monitorización continua por parte del sistema, de ciertos valores, tales como incidencias generadas por sensores, así como de incidencias que estén siendo generadas por las personas o entidades | Disponibilidad| InciDashBoard |
+| [AT025](#AT025) <a name="AT025"></a>| Ofrecer diferentes visualizaciones tanto gráficas como estadísticas de las incidencias (Opcional) | Disponibilidad | InciDashBoard |
+| [AT026](#AT026) <a name="AT026"></a>| El sistema tendrá un módulo de administracion para que el personal administrativo pueda configurar el comportamiento del sistema de forma interactiva (Opcional) | Usabilidad | IncDashBoard
 
 <a name="CalidadInteresados"></a>
 ### Atributos de calidad e Interesados
@@ -389,7 +420,13 @@ Los diferentes atributos de calidad son de interés para alguno de los stakehold
 | [AT017](#AT017) | X |  | X |  | X |  |  |
 | [AT018](#AT018) | X |  | X |  | X |  |  |
 | [AT019](#AT019) | X |  | X |  | X |  |  |
-| [AT020](#AT020) | X |  | X |  | X | X |  |  |
+| [AT020](#AT020) | X |  | X |  | X | X |  |  
+| [AT021](#AT021) | X |  |   |  |  |  | X |
+| [AT022](#AT022) | X |  |   |  |  | X |  |
+| [AT023](#AT023) | X |  |   |  |  | X | X |
+| [AT024](#AT024) | X |  |   |  |  |  | X |
+| [AT025](#AT025) | X |  |   |  |  |  | X |
+| [AT026](#AT026) | X |  |   |  |   |  | X |
 
 <a name="Restricciones"></a>
 ## Restricciones
@@ -410,6 +447,7 @@ Para realizar esta aplicación existen las siguientes restricciones:
 | TC007 | El servicio Web se implementará mediante el framework Spring Boot | El framework Spring Boot se basa en Spring, que es un framework Java muy popular en la industria. Existen muchos ejemplos y material de ayuda para facilitar el aprendizaje por parte de los estudiantes |
 | TC008 | Incidence Manager enviará las incidencias a Incidence Dashboard mediante Apache Kafka  | Apache Kafka es una plataforma distribuida de Streaming utilizada para construir plataformas de procesamiento en tiempo real y que permite publicar y suscribirse a flujos de información, guardar flujos de información en un modo tolerante a fallos y procesar los flujos de información en tiempo real |
 | TC009  | El formato en el que se enviarán las incidencias será JSON  | JavaScript Object Notation (JSON) es un formato basado en texto estándar para representar datos estructurados en la sintaxis de objetos de JavaScript.  |
+| TC010  | El formato en el que se enviarán las incidencias será JSON  | JavaScript Object Notation (JSON) es un formato basado en texto estándar para representar datos estructurados en la sintaxis de objetos de JavaScript.  |
 
 <a name="RestriccionesOrganizativas"></a>
 ### Restricciones organizativas
@@ -429,6 +467,7 @@ La aplicación está partida en cuatro procesos:
 
 * [Loader](#Loader): Este módulo se encarga de cargar los datos de los agentes que podrán enviar incidencias al sistema.
 * [Agents](#Agents): Este módulo consiste en un servicio Web REST que permitirá consultar y obtener información de los agentes que participan en el sistema.
+* [InciManager](#InciManager): Este módulo tramitará las incidencias enviadas por los agentes y ademas comprobará que estos están dados de alta en el sistema así como que tengan permisos para el envio de las incidencias.
 * [InciManager](#InciManager): Este módulo tramitará las incidencias enviadas por los agentes y ademas comprobará que estos están dados de alta en el sistema así como que tengan permisos para el envio de las incidencias.
 
 Los cuatro se integran usando el sistema arquitectónico de datos compartidos.
@@ -480,6 +519,12 @@ A continuación se muestra una tabla con la lista de escenarios identificados.
 | [18](#E18) <a name="E18"></a> | Agentes | Seguimiento de incidencias | Tiempo de ejecución | Agents, InciManager | Un agente que haya accedido corectamente al sistema hace un seguimiento de sus incidencias | Sólo se permite hacer un seguimiento de las incidencias enviadas por el agente que accedió a ellas | **[AT018](#AT018)** |
 | [19](#E19) <a name="E19"></a> | Sistema de incidencias | Se añade un chat-bot para rellenar incidencias | Desarrollo | InciManager | La modificación es introducida adecuadamente | Menos de dos días de trabajo | **[AT019](#AT019)** |
 | [20](#E20) <a name="E20"></a> | Sistema de incidencias | Se añade un sistema de notificaciones a operarios con incidencia asignada | Desarrollo | InciManager | La modificación es introducida adecuadamente | Menos de dos días de trabajo | **[AT020](#AT020)** |
+| [21](#E21) <a name="E21"></a> | Sistema de Incidencias  | Petición de visualización y gestión de las incidencias  | Tiempo de ejecución | inciDashBoard  | El sistema recibe la información envidada mediante Apache Kafka | 5 segundos | | **[AT021](#AT021)** |
+| [22](#E22) <a name="E22"></a> | Sistema de Incidencias  | Petición de cambiar el estado de las incidencias  | Tiempo de ejecución | inciDashBoard  | El estado se cambia adecuadamente o se genera el error identificando el problema | 5 segundos | **[AT022](#AT022)** |
+| [23](#E23) <a name="E23"></a> | Sistema de Incidencias| Controlar los valores peligrosos de las incidencias  | Tiempo de ejecución| inciDashBoard  | El sistema envía un aviso del valor peligroso a los operarios | 5 segundos | **[AT023](#AT023)** |
+| [24](#E24) <a name="E24"></a> | Desarrollador  | Petición para poder monitorizar de forma continua las incidencias, el agente solo podrá seguir sus incidencias  | Desarrollo | inciDashBoard  | El sistema recibe la respuesta adecuada | 5 segundos | **[AT024](#AT024)** |
+| [25](#E25) <a name="E25"></a> | Personal de gestión de incidencias| Visualización gráfica o estadística de las incidencias  | Desarrollo | inciDashBoard  | El sistema recibe la respuesta adecuada | 5 segundos | **[AT025](#AT025)** |
+| [26](#E26) <a name="E26"></a> | Personal de gestión de incidencias | Cambiar la configuracion del comportamiento del sistema de forma interactiva | Desarrollo | inciDashBoard | El sistema recibe la respuesta adecuada | 5 segundos | **[AT026](#AT026)** |
 
 > Tabla 6. Lista de escenarios de calidad
 
@@ -571,11 +616,11 @@ Permite a los usuarios poder acceder al sistema para comprobar que han sido dado
 
 #### InciManager
 
-Permite a los agentes notificar incidencias, mediante el uso de un servicio web. Enviará las incidencias en un fichero JSON, con la información adecuada. Una vez validadas estas serán procesadas por el sistema. 
+Permite a los agentes notificar incidencias, mediante el uso de un servicio web. Enviará las incidencias en un fichero JSON, con la información adecuada. Una vez validadas estas serán procesadas por el sistema.
 
 #### InciDashboard
 
-Permitirá a los administradores de la aplicación monitorizar las incidencias del sistema, así como configurar la aplicación, con diferentes parámetros, como la frecuencia con la que los agentes que pueden enviar incidencias. 
+Permitirá a los administradores de la aplicación monitorizar las incidencias del sistema, así como configurar la aplicación, con diferentes parámetros, como la frecuencia con la que los agentes que pueden enviar incidencias.
 
 <a name="DataBase"></a>
 ##### DataBase
@@ -717,7 +762,7 @@ Además se podrán crear tantas interfaces como elementos a modificar o usar la 
 | UpdateInfo | Interface (Requerida) | Invocación a Métodos | Solicita el cambio de clave u otros campos para el usuario. |
 | UInfoR | Port |  |  |
 | GetAgent | Interface (Requerida) | Invocación a Métodos | Solicita la información para el usuario. |
-| GetPR | Port |  |  |
+| GetPR | Port |  |  ||
 
 ##### DBManager
 | Interface | Tipo | Tecnología | Propiedades |
@@ -725,7 +770,7 @@ Además se podrán crear tantas interfaces como elementos a modificar o usar la 
 | UpdateInfo | Interface | Invocación a Métodos | Permite la solicitud de cambio de contraseña u otra información para el agente. |
 | UInfoP | Port |  |  |
 | GetAgent | Interface | Invocación a Métodos | Permite la solicitud la de información para el usuario. |
-| GetPP | Port |  |  |
+| GetPP | Port |  |  ||
 
 #### Comportamiento
 
@@ -887,3 +932,74 @@ Las decisiones que han llevado a este diseño son:
 | [18](#E18) | [AT018](#AT018) | Restringir las incidencias que puede seguir un usuario favorece tanto a la privacidad del resto de usuarios como a la usabilidad de la aplicación, ya que un usuario solo está interesado en sus propias incidencias. |
 | [19](#E19) | [AT019](#AT019) | El uso de un Chat-bot ayuda al usuario a rellenar las incidencias de manera que facilite el uso de la aplicación. |
 | [20](#E20) | [AT020](#AT020) | Permitir notificar a los operarios por cada incidencia que se les asigne agiliza la organización y el tratamiento de estas. |
+
+<a name="VistasInciDashboard"></a>
+## InciDashboard
+
+<a name="InciDashboardPresentacion"></a>
+### Presentación principal
+
+![inciDashBoard](./images/inciDashBoard.jpg)
+
+<a name="InciDashboardCatalogo"></a>
+### Catálogo de elementos
+
+| Elemento |  Propiedades |
+|--|--|
+| InciDashboard | Se encarga de recibir las incidencias ya verificadas por el módulo InciManager. Además, hace de controlador gestionando las incidencias recibidas para su posterior visualización en la web y la posible asignación de éstas a los operarios. |
+| KafkaAdapter | Sirve de adaptador para el uso de la tecnología Apache Kafka. Se encarga de notificar las incidencias al InciDashboard. |
+
+<a name="RelacionesInciDashboard"></a>
+#### Relaciones
+
+El componente KafkaAdapter recibe la información de las incidencias enviadas por el resto del sistema, utilizando Apache Kafka y se comunica con el componente InciDashboard, notificándole estas incidencias.
+
+Tras comprobar la información recibida de la incidencia, el componente InciDashboard enviará una notificación mediante WarningIncidence a los operarios del sistema en caso de que alguno de los valores de sus propiedades sea peligrosa. También utiliza la interfaz IncidenceManage para que los operarios puedan cambiar el estado de la incidencia.
+
+Esta información será mostrada y monotorizada mediante la interfaz WebService y se podrá visualizar en la web.
+
+#### Interfaces/Puertos
+
+##### InciDashboard
+
+| Interface | Tipo | Tecnología | Propiedades |
+|--|--|--|--|
+| WebService | Interface | Servicio Web | Visualización continua de los datos más relevantes de los sensores, así como los de las incidencias generadas por personas o entidades. |
+| WarningIncidence | Interface |  | Envía un aviso a los operarios del sistema notificando del valor peligroso de la incidencia. |
+| IncidenceManage | Interface |  | Permite a los operarios gestionar las incidencias asignadas, cambiando el estado de la misma. |
+
+
+##### KafkaAdapter
+
+| Interface | Tipo | Tecnología | Propiedades |
+|--|--|--|--|
+| GetIncidence | Interface  |  | Recibe las incidencia del sistema y se la comunica al cuadro de mandos. |
+
+#### Comportamiento
+
+##### InciDashboard
+
+Recibe las incidencias del KafkaAdapter y se encarga de gestionarlas.
+Implementa la interfaz WebService, que mediante tecnología Backed y Fronted, se encarga de la visualización en la web, de la monotorización y visualización de los datos de las incidencias, así como de su geolocalización mediante el consumo de servicios web.
+Se implementa también la interfaz WarningIncidence, en la que se mandará un aviso a los operarios de manera interna en el sistema, de que la incidencia asignada contiene valores peligrosos.
+Por último, la interfaz IncidenceManage permite a los operarios cambiar el estado de la incidencia asignada, que tendrá que cambiar en consecuencia en la base de datos.
+
+##### KafkaAdapter
+
+Adaptará la información de la incidencia enviada por el sistema utilizando Apache Kafka, para la posterior comunicación con el componente InciDashboard.
+
+<a name="InciDashboardDiagrama"></a>
+### Diagrama contextual
+
+Consultar el contexto [aquí](#Contexto)
+
+<a name="InciDashboardJustification"></a>
+### Justificación de decisiones
+| Escenario | Atributos de calidad | Justificación |
+|--|--|--|
+| [21](#E21) | [AT021](#AT021) | El uso de un servicio web REST nos permitirá mostrar y gestionar las incidencias del sistema de una manera clara y precisa. |
+| [22](#E22) | [AT022](#AT022) | Mediante elementos Web ofreceremos a los operarios la posibilidad de controlar y cambiar el estado de sus incidencias con un sistema sencillo y práctico. |
+| [23](#E23) | [AT023](#AT023) | La utilización de un sistema de mensajería nos permitirá notificar a los operarios mediante una señal de aviso que les sera enviada en caso de alguno de los valores de una incidencia sea peligroso. |
+| [24](#E24) | [AT024](#AT024) | Mediante la utilización de Apache Kafka podemos mantener un flujo constante de mensajes con la información de las incidencias poder mantener así el sistema motorizado en todo momento. |
+| [25](#E25) | [AT025](#AT025) | Al usar HTML como sistema para visualizar los datos de las incidencias podemos generar gráficas con los datos requeridos de una manera sencilla y adaptable. |
+| [26](#E26) | [AT026](#AT026) | El crear un nuevo módulo proporciona al personal administrativo el poder configurar el comportamiento del sistema de una manera fácil, eficiente y adaptada para este tipo de usuario. |
